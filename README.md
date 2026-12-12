@@ -22,7 +22,7 @@ TSGo uses TypeScript types. This plugin follows imports, local bindings and synt
 
 Requires Node.js 24+ and an Effect project. Follow the [Effect TSGo Oxlint setup](https://github.com/Effect-TS/tsgo/blob/main/docs/README.md) first.
 
-The prerelease is unpublished. Once available, install it with `pnpm add -D oxlint-plugin-prefer-effect@next` or `npm i -D oxlint-plugin-prefer-effect@next`.
+Install the prerelease with `pnpm add -D oxlint-plugin-prefer-effect@next` or `npm i -D oxlint-plugin-prefer-effect@next`.
 
 In `oxlint.config.ts`, keep both TSGo presets. **`strict` alone omits `effectNative`.**
 
