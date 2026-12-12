@@ -280,6 +280,9 @@ function makeRule(rule: string): CreateRule {
   return {
     meta: {
       type: "suggestion",
+      docs: {
+        url: `https://github.com/sdn90/oxlint-plugin-prefer-effect/blob/main/docs/rules.md#${rule}`,
+      },
       schema: [
         {
           type: "object",

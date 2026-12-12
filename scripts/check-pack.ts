@@ -12,6 +12,7 @@ const expected = [
   "README.md",
   "CHANGELOG.md",
   "docs/coverage.md",
+  "docs/rules.md",
   ...["index", "catalog", "presets", "policy", "targets", "zod"].flatMap((name) => [
     `dist/${name}.js`,
     `dist/${name}.d.ts`,

@@ -1,3 +1,4 @@
+import { writeRules } from "./rules.ts";
 import { audit } from "./audit.ts";
 import ts from "typescript";
 import { builtinModules, createRequire } from "node:module";
@@ -153,6 +154,7 @@ for (const source of program.getSourceFiles()) {
   visit(source);
 }
 audit(files, stability, mappings, values, candidates);
+writeRules(mappings, stability);
 const builtins = builtinModules
   .filter((n) => !n.startsWith("_") && !modules.has(n) && !modules.has(n.replace(/^node:/u, "")))
   .sort();
@@ -180,8 +182,11 @@ writeFileSync(
       return (
         "| " +
         platform +
-        " | " +
+        " | [" +
         rule +
+        "](rules.md#" +
+        rule.slice(7) +
+        ")" +
         " | " +
         native +
         " | " +

@@ -2,6 +2,8 @@
 
 **Use this plugin alongside [Effect TSGo](https://github.com/Effect-TS/tsgo).** TSGo checks how you use Effect and catches common native APIs. This plugin suggests Effect alternatives for additional Node.js, Web and third-party APIs. Both run in one Oxlint pass.
 
+[Rule reference](docs/rules.md) · [Configuration](docs/rules.md#configuration) · [API coverage](docs/coverage.md)
+
 ## Which tool catches what?
 
 | In your code | Effect TSGo (`effecttsgo/`) | This plugin (`effect/`)                                              |
@@ -87,6 +89,6 @@ To allow `Effect.runPromise` only in your entry point, append this object to the
 
 ## Contributing
 
-Run `pnpm install --frozen-lockfile` and `pnpm check`. Before adding a mapping to [the catalog](src/catalog.ts), verify that Effect TSGo leaves the example alone. Test both a violation and a legitimate use. Run `pnpm check:corpus` and `pnpm check:pack` before submitting.
+Run `pnpm install --frozen-lockfile` and `pnpm check`. Before adding a mapping to [the catalog](src/catalog.ts), verify that Effect TSGo leaves the example alone. Add a flagged example and migration note to [the examples](scripts/rule-examples.ts) for each new rule. Test both a violation and a legitimate use. Run `pnpm inventory` to regenerate the reference. Run `pnpm check:corpus` and `pnpm check:pack` before submitting.
 
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
