@@ -1,4 +1,4 @@
-import { adapters, globals, modules, methods } from "./catalog.js";
+import { adapters, globals, modules, methods, owner, presets } from "./catalog.js";
 
 const property = (node) => (node.computed ? node.property.value : node.property.name);
 const literal = (node) =>
@@ -39,6 +39,7 @@ function binding(ref) {
   const source = def.parent?.source?.value;
   const spec = def.node;
   if (spec.type === "ImportNamespaceSpecifier" || spec.type === "ImportDefaultSpecifier") {
+    if (source === "cloudflare:workers") return source;
     if (source === "effect/Effect") return "Effect";
     if (source === "effect") return "effect";
     if (source === "process" || source === "node:process") return "process";
@@ -55,7 +56,8 @@ function binding(ref) {
 }
 
 function lookup(name) {
-  if (adapters.has(name)) return "an explicit runtime or SDK boundary";
+  if (name.startsWith("cloudflare:workers.")) return modules.get(name.replace(".", "#"));
+  if (adapters.has(name)) return adapters.get(name);
   if (name.startsWith("util.") || name.startsWith("util/types."))
     return modules.get(name.replace("util.types.", "util/types.").replace(".", "#"));
   return globals.get(name);
@@ -123,78 +125,104 @@ function checkModule(node, raw, report) {
   }
 }
 
-const rule = {
-  meta: {
-    type: "suggestion",
-    schema: [
-      {
-        type: "object",
-        properties: { allow: { type: "array", items: { type: "string" }, uniqueItems: true } },
-        additionalProperties: false,
-      },
-    ],
-  },
-  create(context) {
-    const allow = new Set(context.options[0]?.allow);
-    function report(node, name, target) {
-      if (allow.has(name)) return;
-      const suggestion = target.replace("#", ".");
-      context.report({ node, message: `${name} is restricted. Use ${suggestion}.` });
-    }
-    const check = (node) => checkModule(node, literal(node.source), report);
-    return {
-      ArrayExpression(node) {
-        inspectMethod(node, "Array", report);
-      },
-      TemplateLiteral(node) {
-        inspectMethod(node, "String", report);
-      },
-      Literal(node) {
-        inspectMethod(node, receiver(node), report);
-      },
-      ImportDeclaration: check,
-      ExportAllDeclaration: check,
-      ExportNamedDeclaration: check,
-      ImportExpression: check,
-      MetaProperty(node) {
-        if (node.meta.name === "import") inspect(node, "import.meta", report);
-      },
-      ThrowStatement(node) {
-        const expr = node.argument;
-        if (
-          expr.type === "NewExpression" &&
-          expr.callee.type === "Identifier" &&
-          expr.callee.name === "Error" &&
-          context.sourceCode.isGlobalReference(expr.callee)
-        ) {
-          report(node, "throw new Error", globals.get("throw new Error"));
-        }
-      },
-      "Program:exit"() {
-        for (const scope of context.sourceCode.scopeManager.scopes) {
-          for (const ref of scope.references) {
-            if (!ref.isRead()) continue;
-            const root = binding(ref);
-            if (!root) {
-              const def = ref.resolved?.defs[0];
-              const type = receiver(def?.name?.typeAnnotation?.typeAnnotation ?? {});
-              inspectMethod(ref.identifier, type, report);
-              continue;
-            }
-            const node = ref.identifier;
-            if (
-              root === "require" &&
-              node.parent.type === "CallExpression" &&
-              node.parent.callee === node
-            ) {
-              checkModule(node.parent, literal(node.parent.arguments[0]), report);
-            } else {
-              inspect(node, root, report);
+const files = new WeakMap();
+function makeRule(rule) {
+  return {
+    meta: {
+      type: "suggestion",
+      schema: [
+        {
+          type: "object",
+          properties: { allow: { type: "array", items: { type: "string" }, uniqueItems: true } },
+          additionalProperties: false,
+        },
+      ],
+    },
+    create(context) {
+      const allow = new Set(context.options[0]?.allow);
+      const program = context.sourceCode.ast;
+      let reporters = files.get(program);
+      const first = !reporters;
+      if (first) {
+        reporters = new Map();
+        files.set(program, reporters);
+      }
+      reporters.set(rule, (node, name, target) => {
+        if (allow.has(name)) return;
+        const suggestion = target.replace("#", ".");
+        context.report({ node, message: `${name} is restricted. Use ${suggestion}.` });
+      });
+      if (!first) return {};
+      function report(node, name, target) {
+        const key = name
+          .replace(/^util\.types\./u, "util/types#")
+          .replace(/^(cloudflare:workers|util|util\/types)\./u, "$1#");
+        const emit = reporters.get(owner.get(key)) ?? reporters.get("effect-native");
+        emit?.(node, key, target);
+      }
+      const check = (node) => checkModule(node, literal(node.source), report);
+      return {
+        ArrayExpression(node) {
+          inspectMethod(node, "Array", report);
+        },
+        TemplateLiteral(node) {
+          inspectMethod(node, "String", report);
+        },
+        Literal(node) {
+          inspectMethod(node, receiver(node), report);
+        },
+        ImportDeclaration: check,
+        ExportAllDeclaration: check,
+        ExportNamedDeclaration: check,
+        ImportExpression: check,
+        MetaProperty(node) {
+          if (node.meta.name === "import") inspect(node, "import.meta", report);
+        },
+        ThrowStatement(node) {
+          const expr = node.argument;
+          if (
+            expr.type === "NewExpression" &&
+            expr.callee.type === "Identifier" &&
+            expr.callee.name === "Error" &&
+            context.sourceCode.isGlobalReference(expr.callee)
+          ) {
+            report(node, "throw new Error", globals.get("throw new Error"));
+          }
+        },
+        "Program:exit"() {
+          for (const scope of context.sourceCode.scopeManager.scopes) {
+            for (const ref of scope.references) {
+              if (!ref.isRead()) continue;
+              const root = binding(ref);
+              if (!root) {
+                const def = ref.resolved?.defs[0];
+                const type = receiver(def?.name?.typeAnnotation?.typeAnnotation ?? {});
+                inspectMethod(ref.identifier, type, report);
+                continue;
+              }
+              const node = ref.identifier;
+              if (
+                root === "require" &&
+                node.parent.type === "CallExpression" &&
+                node.parent.callee === node
+              ) {
+                checkModule(node.parent, literal(node.parent.arguments[0]), report);
+              } else {
+                inspect(node, root, report);
+              }
             }
           }
-        }
-      },
-    };
-  },
+        },
+      };
+    },
+  };
+}
+const rules = Object.fromEntries(
+  [...new Set(owner.values()), "effect-native"].map((rule) => [rule, makeRule(rule)]),
+);
+export { presets };
+export default {
+  meta: { name: "effect" },
+  rules,
+  configs: Object.fromEntries(Object.entries(presets).map(([name, rules]) => [name, { rules }])),
 };
-export default { meta: { name: "effect" }, rules: { "effect-native": rule } };

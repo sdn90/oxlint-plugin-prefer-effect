@@ -1,7 +1,7 @@
 import ts from "typescript";
 import { builtinModules, createRequire } from "node:module";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
-import { globals, modules, methods } from "../catalog.js";
+import { globals, modules, methods, presets, owner } from "../catalog.js";
 import pkg from "../package.json" with { type: "json" };
 
 const { resolve } = createRequire(import.meta.url);
@@ -120,7 +120,13 @@ writeFileSync(
 );
 writeFileSync(
   "coverage.md",
-  `# API coverage\n\n${versions.join(", ")}\n\n${files.size} entry points, ${names.size - files.size} exported names across entry points, including types and re-exports. See [inventory.tsv](inventory.tsv) and the ${members.size} directly declared public class and interface members in [members.txt](members.txt).\n\n[Review candidates](review.tsv) share names with Effect exports. Name matches alone do not establish equivalent behavior.\n\nNode modules without a whole-module restriction include ${builtins.join(", ")}. Some have individual member restrictions.\n\n## ${mappings.length} native and package mappings\n\n| Restricted | Effect alternative |\n|---|---|\n${mappings.map(([native, target]) => "| " + native + " | " + target + " |").join("\n")}\n`,
+  `# API coverage\n\n${versions.join(", ")}\n\n${files.size} entry points, ${names.size - files.size} exported names across entry points, including types and re-exports. See [inventory.tsv](inventory.tsv) and the ${members.size} directly declared public class and interface members in [members.txt](members.txt).\n\n[Review candidates](review.tsv) share names with Effect exports. Name matches alone do not establish equivalent behavior.\n\nNode modules without a whole-module restriction include ${builtins.join(", ")}. Some have individual member restrictions.\n\n## ${mappings.length} native and package mappings\n\n| Preset | Rule | Restricted | Effect alternative |\n|---|---|---|---|\n${mappings
+    .map(([native, target]) => {
+      const rule = "effect/" + owner.get(native);
+      const platform = Object.keys(presets).find((name) => rule in presets[name]);
+      return "| " + platform + " | " + rule + " | " + native + " | " + target + " |";
+    })
+    .join("\n")}\n`,
 );
 console.log(
   files.size,
@@ -131,4 +137,9 @@ console.log(
   "verified targets,",
   candidates.size,
   "candidate names",
+);
+
+writeFileSync(
+  "presets.d.ts",
+  "export declare const presets: " + JSON.stringify(presets, null, 2) + ";\n",
 );

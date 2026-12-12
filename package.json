@@ -1,17 +1,25 @@
 {
   "name": "oxlint-plugin-effect",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Oxlint rules for native Node and Web APIs with Effect alternatives",
   "files": [
     "index.js",
-    "catalog.js"
+    "catalog.js",
+    "presets.js",
+    "presets.d.ts"
   ],
   "type": "module",
-  "exports": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./presets": {
+      "types": "./presets.d.ts",
+      "default": "./presets.js"
+    }
+  },
   "scripts": {
     "test": "node --test test/*.test.js",
     "inventory": "node scripts/inventory.js",
-    "check": "pnpm inventory && pnpm test && oxlint index.js catalog.js scripts test"
+    "check": "pnpm inventory && pnpm test && oxlint index.js catalog.js presets.js scripts test"
   },
   "devDependencies": {
     "@effect/platform-browser": "4.2.1",

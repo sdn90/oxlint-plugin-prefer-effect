@@ -4,27 +4,42 @@ Restrict Node and browser APIs in code that uses Effect. The plugin is ESM with 
 
 ## Use
 
-Run `pnpm install --frozen-lockfile`, `pnpm check` and `pnpm pack` here. In a consumer, install the resulting archive with `pnpm add -D ./vendor/oxlint-plugin-effect-0.1.0.tgz`. Copy the archive into the consumer first. Bump the package version before replacing it.
+Run `pnpm install --frozen-lockfile`, `pnpm check` and `pnpm pack` here. In a consumer, install the resulting archive with `pnpm add -D ./vendor/oxlint-plugin-effect-0.2.0.tgz`. Copy the archive into the consumer first. Bump the package version before replacing it.
 
-Put these settings in your Oxlint config or under Vite+ `lint`.
+Import the rule maps from `oxlint-plugin-effect/presets` in an Oxlint config or Vite+ lint section. Each preset is independent. Combine the ones a target uses.
 
-```json
-{
-  "jsPlugins": [{ "name": "effect", "specifier": "oxlint-plugin-effect" }],
-  "overrides": [
+| Preset     | Scope                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------ |
+| core       | Time, scheduling, promises, logging, collections, schema, errors and dependency boundaries |
+| web        | Shared Web APIs including fetch, streams, URL and Web Crypto                               |
+| browser    | DOM, storage, browser workers, clipboard, geolocation and permissions                      |
+| node       | Built-in modules, process, filesystem and Node utilities                                   |
+| cloudflare | Direct Worker binding and socket access                                                    |
+| strict     | Union of all five presets                                                                  |
+
+```js
+import { presets } from "oxlint-plugin-effect/presets";
+
+export default {
+  jsPlugins: [{ name: "effect", specifier: "oxlint-plugin-effect" }],
+  overrides: [
+    { files: ["src/**/*.ts"], rules: presets.core },
+    { files: ["src/frontend/**/*.ts"], rules: { ...presets.web, ...presets.browser } },
+    { files: ["scripts/**/*.ts"], rules: { ...presets.core, ...presets.node } },
     {
-      "files": ["src/**/*.ts"],
-      "rules": { "effect/effect-native": "error" }
+      files: ["src/worker.ts"],
+      rules: {
+        ...presets.web,
+        ...presets.cloudflare,
+        "effect/restrict-promise-boundaries": ["error", { allow: ["Effect.runPromise"] }],
+        "effect/restrict-worker-bindings": ["error", { allow: ["cloudflare:workers#env"] }],
+      },
     },
-    {
-      "files": ["src/worker.ts"],
-      "rules": {
-        "effect/effect-native": ["error", { "allow": ["Effect.runPromise"] }]
-      }
-    }
-  ]
-}
+  ],
+};
 ```
+
+Each rule works independently. For example, enable only `"effect/prefer-clock": "error"` or disable it with `"off"` after spreading a preset. The legacy `effect/effect-native` rule still enables all checks. Migrate off that aggregate before turning individual rules off.
 
 Allow entries match exact catalog keys. For whole-module checks use the bare module name, such as `fs/promises`. For named imports use `util#promisify`. The rule also restricts `Effect.promise`, `Effect.tryPromise` and `Effect.runPromise` unless allowed. The consumer controls all file exceptions.
 

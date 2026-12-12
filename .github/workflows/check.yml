@@ -13,4 +13,4 @@ jobs:
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: git diff --exit-code -- inventory.tsv members.txt coverage.md review.tsv
+      - run: git diff --exit-code -- inventory.tsv members.txt presets.d.ts coverage.md review.tsv
