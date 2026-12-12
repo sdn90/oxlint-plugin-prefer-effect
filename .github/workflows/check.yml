@@ -5,12 +5,20 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["24.x", "26.13.1"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 26.13.1
+          node-version: ${{ matrix.node }}
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: git diff --exit-code -- inventory.tsv members.txt presets.d.ts coverage.md review.tsv
+      - run: pnpm check:corpus
+      - run: pnpm check:pack
+      - run: pnpm check:packages
+        if: matrix.node == '26.13.1'
+      - run: git diff --exit-code -- inventory.tsv audit.tsv members.txt presets.d.ts coverage.md review.tsv stability.tsv targets.js
+        if: matrix.node == '26.13.1'

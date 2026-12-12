@@ -1,12 +1,32 @@
 {
-  "name": "oxlint-plugin-effect",
-  "version": "0.2.0",
+  "name": "oxlint-plugin-prefer-effect",
+  "version": "0.7.0-rc.2",
   "description": "Oxlint rules for native Node and Web APIs with Effect alternatives",
+  "keywords": [
+    "effect",
+    "oxlint",
+    "oxlint-plugin",
+    "typescript"
+  ],
+  "homepage": "https://github.com/sdn90/oxlint-plugin-prefer-effect#readme",
+  "bugs": {
+    "url": "https://github.com/sdn90/oxlint-plugin-prefer-effect/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdn90/oxlint-plugin-prefer-effect.git"
+  },
   "files": [
     "index.js",
     "catalog.js",
     "presets.js",
-    "presets.d.ts"
+    "presets.d.ts",
+    "targets.js",
+    "policy.js",
+    "zod.js",
+    "coverage.md",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "exports": {
@@ -16,21 +36,70 @@
       "default": "./presets.js"
     }
   },
+  "publishConfig": {
+    "access": "public",
+    "tag": "next"
+  },
   "scripts": {
     "test": "node --test test/*.test.js",
     "inventory": "node scripts/inventory.js",
-    "check": "pnpm inventory && pnpm test && oxlint index.js catalog.js presets.js scripts test"
+    "check": "pnpm inventory && pnpm test && oxlint --deny-warnings index.js catalog.js presets.js scripts test policy.js zod.js",
+    "check:packages": "node scripts/packages.js",
+    "check:corpus": "node scripts/check-corpus.js",
+    "check:pack": "node scripts/check-pack.js",
+    "prepublishOnly": "pnpm check && pnpm check:corpus && pnpm check:pack"
   },
   "devDependencies": {
+    "@effect/ai-amazon-bedrock": "4.2.1",
+    "@effect/ai-anthropic": "4.2.1",
+    "@effect/ai-cloudflare": "4.2.1",
+    "@effect/ai-openai": "4.2.1",
+    "@effect/ai-openai-compat": "4.2.1",
+    "@effect/ai-openrouter": "4.2.1",
+    "@effect/ai-typesafe": "4.2.1",
+    "@effect/atom-react": "4.2.1",
+    "@effect/atom-solid": "4.2.1",
+    "@effect/atom-vue": "4.2.1",
+    "@effect/chat-discord": "4.2.1",
+    "@effect/chat-slack": "4.2.1",
+    "@effect/chat-teams": "4.2.1",
+    "@effect/chat-telegram": "4.2.1",
+    "@effect/chat-whatsapp": "4.2.1",
+    "@effect/docgen": "4.2.1",
+    "@effect/doctest": "4.2.1",
+    "@effect/graphql-generator": "4.2.1",
+    "@effect/openapi-generator": "4.2.1",
+    "@effect/opentelemetry": "4.2.1",
     "@effect/platform-browser": "4.2.1",
     "@effect/platform-bun": "4.2.1",
+    "@effect/platform-cloudflare": "4.2.1",
+    "@effect/platform-deno": "4.2.1",
     "@effect/platform-node": "4.2.1",
+    "@effect/platform-node-shared": "4.2.1",
+    "@effect/sql-clickhouse": "4.2.1",
+    "@effect/sql-d1": "4.2.1",
+    "@effect/sql-libsql": "4.2.1",
+    "@effect/sql-mssql": "4.2.1",
+    "@effect/sql-mysql2": "4.2.1",
     "@effect/sql-pg": "4.2.1",
+    "@effect/sql-pglite": "4.2.1",
+    "@effect/sql-sqlite-bun": "4.2.1",
+    "@effect/sql-sqlite-do": "4.2.1",
+    "@effect/sql-sqlite-node": "4.2.1",
+    "@effect/sql-sqlite-react-native": "4.2.1",
+    "@effect/sql-sqlite-wasm": "4.2.1",
+    "@effect/ui-devtools": "4.2.1",
+    "@effect/ui-native": "4.2.1",
+    "@effect/ui-opentui": "4.2.1",
     "@effect/vitest": "4.2.1",
     "@types/node": "26.6.12",
     "effect": "4.2.1",
     "oxlint": "1.94.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "zod": "4.6.6"
+  },
+  "engines": {
+    "node": ">=24"
   },
   "packageManager": "pnpm@12.23.0"
 }

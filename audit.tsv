@@ -1,0 +1,942 @@
+Entry point	Stability	Restricted APIs	Node imports	External imports	DOM or Node name matches
+@effect/ai-amazon-bedrock	unstable	-	-	-	-
+@effect/ai-amazon-bedrock/AmazonBedrockClient	unstable	-	-	-	credentials region
+@effect/ai-amazon-bedrock/AmazonBedrockConfig	unstable	-	-	-	-
+@effect/ai-amazon-bedrock/AmazonBedrockLanguageModel	unstable	-	-	-	model
+@effect/ai-amazon-bedrock/AmazonBedrockSchema	unstable	-	-	-	-
+@effect/ai-anthropic	unstable	-	-	-	-
+@effect/ai-anthropic/AnthropicClient	unstable	-	-	-	-
+@effect/ai-anthropic/AnthropicConfig	unstable	-	-	-	-
+@effect/ai-anthropic/AnthropicError	unstable	-	-	-	-
+@effect/ai-anthropic/AnthropicLanguageModel	unstable	-	-	-	model
+@effect/ai-anthropic/AnthropicTelemetry	unstable	-	-	-	-
+@effect/ai-anthropic/AnthropicTool	unstable	-	-	-	-
+@effect/ai-anthropic/AnthropicWorkloadIdentity	unstable	-	-	-	-
+@effect/ai-anthropic/Generated	unstable	-	-	-	cause request response
+@effect/ai-cloudflare	unstable	-	-	-	-
+@effect/ai-cloudflare/CloudflareClient	unstable	-	-	-	-
+@effect/ai-cloudflare/CloudflareDecisionModel	unstable	-	-	-	model
+@effect/ai-cloudflare/CloudflareSchema	unstable	-	-	-	-
+@effect/ai-openai	unstable	-	-	-	-
+@effect/ai-openai/Generated	unstable	-	-	-	cause request response
+@effect/ai-openai/OpenAiClient	unstable	-	-	-	-
+@effect/ai-openai/OpenAiClientGenerated	unstable	-	-	-	-
+@effect/ai-openai/OpenAiConfig	unstable	-	-	-	-
+@effect/ai-openai/OpenAiDecisionModel	unstable	-	-	-	model
+@effect/ai-openai/OpenAiEmbeddingModel	unstable	-	-	-	model
+@effect/ai-openai/OpenAiError	unstable	-	-	-	-
+@effect/ai-openai/OpenAiLanguageModel	unstable	-	-	-	model
+@effect/ai-openai/OpenAiSchema	unstable	-	-	-	-
+@effect/ai-openai/OpenAiTelemetry	unstable	-	-	-	-
+@effect/ai-openai/OpenAiTool	unstable	-	-	-	-
+@effect/ai-openai/OpenAiTranscriptionModel	unstable	-	-	-	model
+@effect/ai-openai/OpenAiWorkloadIdentity	unstable	-	-	-	-
+@effect/ai-openai-compat	unstable	-	-	-	-
+@effect/ai-openai-compat/OpenAiClient	unstable	-	-	-	data
+@effect/ai-openai-compat/OpenAiConfig	unstable	-	-	-	-
+@effect/ai-openai-compat/OpenAiEmbeddingModel	unstable	-	-	-	model
+@effect/ai-openai-compat/OpenAiError	unstable	-	-	-	-
+@effect/ai-openai-compat/OpenAiLanguageModel	unstable	-	-	-	model
+@effect/ai-openai-compat/OpenAiTelemetry	unstable	-	-	-	-
+@effect/ai-openrouter	unstable	-	-	-	-
+@effect/ai-openrouter/Generated	unstable	-	-	-	cause request response
+@effect/ai-openrouter/OpenRouterClient	unstable	-	-	-	-
+@effect/ai-openrouter/OpenRouterConfig	unstable	-	-	-	-
+@effect/ai-openrouter/OpenRouterDecisionModel	unstable	-	-	-	model
+@effect/ai-openrouter/OpenRouterError	unstable	-	-	-	-
+@effect/ai-openrouter/OpenRouterLanguageModel	unstable	-	-	-	model
+@effect/ai-openrouter/OpenRouterSchema	unstable	-	-	-	-
+@effect/ai-openrouter/OpenRouterTranscriptionModel	unstable	-	-	-	model
+@effect/ai-openrouter/OpenRouterWorkloadIdentity	unstable	-	-	-	-
+@effect/ai-typesafe	unstable	-	-	-	-
+@effect/ai-typesafe/TypeSafeClient	unstable	-	-	-	-
+@effect/ai-typesafe/TypeSafeConfig	unstable	-	-	-	-
+@effect/ai-typesafe/TypeSafeDecisionModel	unstable	-	-	-	model
+@effect/ai-typesafe/TypeSafeSchema	unstable	-	-	-	-
+@effect/atom-react	unstable	-	-	-	children state use
+@effect/atom-react/Hooks	unstable	-	-	react	-
+@effect/atom-react/ReactHydration	unstable	-	-	react	children state
+@effect/atom-react/RegistryContext	unstable	-	-	react scheduler	-
+@effect/atom-react/ScopedAtom	unstable	-	-	react	use
+@effect/atom-solid	unstable	-	-	-	-
+@effect/atom-solid/Hooks	unstable	-	-	solid-js	-
+@effect/atom-solid/RegistryContext	unstable	-	-	solid-js	-
+@effect/atom-vue	unstable	-	-	vue	-
+@effect/chat-discord	unstable	-	-	-	-
+@effect/chat-discord/DiscordChat	unstable	-	-	dfx/DiscordConfig dfx/DiscordGateway dfx/DiscordGateway/Shard/DispatchHook dfx/DiscordREST	normalize
+@effect/chat-slack	unstable	-	-	-	-
+@effect/chat-slack/SlackChat	unstable	-	-	-	blocks deleted eventType id message metadata name normalize payload raw
+@effect/chat-slack/SlackWebApi	unstable	-	-	-	retry write
+@effect/chat-teams	unstable	-	-	-	-
+@effect/chat-teams/TeamsChat	unstable	-	-	-	buttons commands download issuer normalize
+@effect/chat-telegram	unstable	-	-	-	-
+@effect/chat-telegram/TelegramBotApi	unstable	-	-	-	files message retry write
+@effect/chat-telegram/TelegramChat	unstable	-	-	-	buttons commands environment files normalize silent
+@effect/chat-whatsapp	unstable	-	-	-	-
+@effect/chat-whatsapp/WhatsAppChat	unstable	-	-	-	language name normalize updateKey
+@effect/chat-whatsapp/WhatsAppGraphApi	unstable	-	-	-	body form method params retry write
+@effect/chat-whatsapp/WhatsAppUpdate	unstable	-	-	-	-
+@effect/docgen	unknown	-	-	-	-
+@effect/docgen/CLI	unknown	-	-	-	-
+@effect/docgen/Checker	unknown	-	-	@babel/code-frame	-
+@effect/docgen/Configuration	unknown	-	-	tsconfck	exclude
+@effect/docgen/Core	unknown	-	-	chalk glob	-
+@effect/docgen/Domain	unknown	-	-	-	column content description exports functions line name path position properties signature source tags throws
+@effect/docgen/Parser	unknown	-	-	doctrine ts-morph	path sourceFile
+@effect/docgen/Printer	unknown	-	-	prettier	-
+@effect/doctest	unknown	-	-	-	-
+@effect/doctest/Plugin	unknown	-	-	vite	-
+@effect/doctest/Protocol	unknown	-	-	-	file index request version
+@effect/doctest/Runner	unknown	-	crypto fs/promises	vitest	default wrap
+@effect/doctest/Runtime	unknown	-	assert	vitest	test
+@effect/doctest/Source	unknown	-	fs/promises	-	line name source
+@effect/doctest/Transform	unknown	-	-	rolldown rolldown/utils	transform
+@effect/graphql-generator/Config	unknown	-	-	-	-
+@effect/graphql-generator/Generator	unknown	-	-	-	column files line message path
+@effect/openapi-generator/HttpApiTransformer	unknown	-	-	-	message
+@effect/openapi-generator/JsonSchemaGenerator	unknown	-	-	-	-
+@effect/openapi-generator/OpenApiGenerator	unknown	-	-	swagger2openapi	code format message method name path
+@effect/openapi-generator/OpenApiPatch	unknown	-	-	-	description from message path
+@effect/openapi-generator/ParsedOperation	unknown	-	-	-	description key name required scheme summary title type version
+@effect/openapi-generator/Utils	unknown	-	-	-	identifier
+@effect/opentelemetry	unstable	-	-	-	-
+@effect/opentelemetry/NodeSdk	unstable	-	-	@opentelemetry/sdk-trace	resource
+@effect/opentelemetry/OtelLogger	unstable	-	-	@opentelemetry/api @opentelemetry/sdk-logs	-
+@effect/opentelemetry/OtelMetrics	unstable	-	-	-	-
+@effect/opentelemetry/OtelTracer	unstable	-	-	@opentelemetry/api	-
+@effect/opentelemetry/Resource	unstable	-	-	@opentelemetry/resources @opentelemetry/semantic-conventions	-
+@effect/opentelemetry/WebSdk	unstable	-	-	@opentelemetry/sdk-trace	resource
+@effect/platform-browser	unstable	-	-	-	-
+@effect/platform-browser/BrowserCrypto	unstable	-	-	-	-
+@effect/platform-browser/BrowserHttpClient	unstable	-	-	-	-
+@effect/platform-browser/BrowserKeyValueStore	unstable	-	-	-	-
+@effect/platform-browser/BrowserPersistence	unstable	-	-	-	-
+@effect/platform-browser/BrowserRuntime	unstable	-	-	-	runMain
+@effect/platform-browser/BrowserSocket	unstable	-	-	-	-
+@effect/platform-browser/BrowserStream	unstable	document.addEventListener document.removeEventListener	-	-	-
+@effect/platform-browser/BrowserWorker	unstable	-	-	-	-
+@effect/platform-browser/BrowserWorkerRunner	unstable	-	-	-	-
+@effect/platform-browser/Clipboard	unstable	navigator.clipboard	-	-	clear read write
+@effect/platform-browser/Geolocation	unstable	navigator.geolocation	-	-	getCurrentPosition message watchPosition
+@effect/platform-browser/IndexedDb	unstable	indexedDB	-	-	indexedDB
+@effect/platform-browser/IndexedDbDatabase	unstable	-	-	-	add createIndex createObjectStore deleteIndex deleteObjectStore message transaction version
+@effect/platform-browser/IndexedDbQueryBuilder	unstable	-	-	-	database from message use
+@effect/platform-browser/IndexedDbTable	unstable	-	-	-	autoIncrement durability keyPath
+@effect/platform-browser/IndexedDbVersion	unstable	-	-	-	-
+@effect/platform-browser/Permissions	unstable	navigator.permissions	-	-	message query
+@effect/platform-bun	unstable	-	-	-	-
+@effect/platform-bun/BunAddressResolver	experimental	-	-	-	-
+@effect/platform-bun/BunChildProcessSpawner	unstable	-	-	-	-
+@effect/platform-bun/BunClusterHttp	unstable	-	-	-	-
+@effect/platform-bun/BunClusterSocket	unstable	-	-	-	-
+@effect/platform-bun/BunCrypto	unstable	-	-	-	-
+@effect/platform-bun/BunDatagramSocket	experimental	-	dns net os	-	address onError port
+@effect/platform-bun/BunDns	experimental	-	-	-	-
+@effect/platform-bun/BunFileSystem	unstable	-	-	-	-
+@effect/platform-bun/BunHttpClient	unstable	-	-	-	-
+@effect/platform-bun/BunHttpPlatform	unstable	-	-	-	-
+@effect/platform-bun/BunHttpServer	unstable	-	-	-	-
+@effect/platform-bun/BunHttpServerRequest	unstable	-	-	-	-
+@effect/platform-bun/BunMultipart	unstable	-	-	-	persisted stream
+@effect/platform-bun/BunPath	unstable	-	-	-	-
+@effect/platform-bun/BunRedis	unstable	-	-	bun	-
+@effect/platform-bun/BunRuntime	unstable	-	-	-	runMain
+@effect/platform-bun/BunServices	unstable	-	-	-	-
+@effect/platform-bun/BunSink	unstable	-	-	-	fromWritable
+@effect/platform-bun/BunSocket	unstable	-	-	-	-
+@effect/platform-bun/BunSocketServer	unstable	-	-	-	IncomingMessage
+@effect/platform-bun/BunStdio	unstable	-	-	-	-
+@effect/platform-bun/BunStream	unstable	-	-	-	fromReadable toArrayBuffer toReadable toString
+@effect/platform-bun/BunTerminal	unstable	-	-	-	-
+@effect/platform-bun/BunWorker	unstable	-	-	-	-
+@effect/platform-bun/BunWorkerRunner	unstable	-	-	-	-
+@effect/platform-cloudflare	unknown	-	-	-	-
+@effect/platform-cloudflare/AlchemyCloudflareCluster	experimental	-	-	@alchemy.run/cloudflare	-
+@effect/platform-cloudflare/CloudflareCluster	experimental	-	-	-	id type
+@effect/platform-cloudflare/CloudflareDurableObjectPrograms	experimental	-	-	-	element exports id parent primaryKey storage
+@effect/platform-cloudflare/CloudflareDurableObjects	experimental	-	-	cloudflare:workers	fetch
+@effect/platform-cloudflare/CloudflarePersistedQueue	experimental	-	-	-	-
+@effect/platform-cloudflare/CloudflareTracer	experimental	cloudflare:workers#tracing	-	cloudflare:workers	-
+@effect/platform-cloudflare/CloudflareWorkflowEngine	experimental	-	-	-	-
+@effect/platform-deno	unstable	-	-	-	-
+@effect/platform-deno/DenoAddressResolver	experimental	-	-	-	-
+@effect/platform-deno/DenoChildProcessSpawner	unstable	-	-	-	commands
+@effect/platform-deno/DenoClusterHttp	unstable	-	-	-	-
+@effect/platform-deno/DenoClusterSocket	unstable	-	-	-	-
+@effect/platform-deno/DenoCrypto	unstable	-	-	-	-
+@effect/platform-deno/DenoDatagramSocket	experimental	-	dns net	-	address bind family onError port
+@effect/platform-deno/DenoDns	experimental	-	-	-	-
+@effect/platform-deno/DenoFileSystem	unstable	-	-	@std/fs @std/path	-
+@effect/platform-deno/DenoHttpClient	unstable	-	-	-	-
+@effect/platform-deno/DenoHttpPlatform	unstable	-	-	@std/media-types @std/path @std/streams	-
+@effect/platform-deno/DenoHttpServer	unstable	-	-	-	-
+@effect/platform-deno/DenoHttpServerRequest	unstable	-	-	-	-
+@effect/platform-deno/DenoKeyValueStore	unstable	-	-	-	-
+@effect/platform-deno/DenoMultipart	unstable	-	-	-	persisted stream
+@effect/platform-deno/DenoPath	unstable	-	-	@std/path @std/path/posix @std/path/windows	-
+@effect/platform-deno/DenoRedis	unstable	-	-	@db/redis	-
+@effect/platform-deno/DenoRuntime	unstable	-	-	-	runMain
+@effect/platform-deno/DenoServices	unstable	-	-	-	-
+@effect/platform-deno/DenoSocket	unstable	-	-	-	-
+@effect/platform-deno/DenoSocketServer	unstable	-	-	-	IncomingMessage
+@effect/platform-deno/DenoStdio	unstable	-	-	-	-
+@effect/platform-deno/DenoTerminal	unstable	-	-	-	-
+@effect/platform-deno/DenoWorker	unstable	-	-	-	-
+@effect/platform-deno/DenoWorkerRunner	unstable	-	-	-	-
+@effect/platform-node	unstable	-	-	-	-
+@effect/platform-node/NodeAddressResolver	experimental	-	-	-	-
+@effect/platform-node/NodeChildProcessProxy	unstable	-	-	-	run
+@effect/platform-node/NodeChildProcessSpawner	unstable	-	-	-	commands
+@effect/platform-node/NodeClusterHttp	unstable	-	-	-	-
+@effect/platform-node/NodeClusterSocket	unstable	-	-	-	-
+@effect/platform-node/NodeCrypto	unstable	-	-	-	-
+@effect/platform-node/NodeDatagramSocket	experimental	dgram#createSocket	-	-	address onError port
+@effect/platform-node/NodeDns	experimental	-	-	-	-
+@effect/platform-node/NodeFileSystem	unstable	-	-	-	-
+@effect/platform-node/NodeHttpClient	unstable	-	stream stream/consumers	-	socketPath
+@effect/platform-node/NodeHttpIncomingMessage	unstable	-	-	-	arrayBuffer headers json onError remoteAddress source stream text
+@effect/platform-node/NodeHttpPlatform	unstable	-	fs stream stream/web	-	-
+@effect/platform-node/NodeHttpServer	unstable	-	stream stream/promises	-	-
+@effect/platform-node/NodeHttpServerRequest	unstable	-	-	-	-
+@effect/platform-node/NodeMultipart	unstable	-	fs stream stream/promises	-	persisted stream
+@effect/platform-node/NodeMultipartParser	unstable	-	stream	-	_destroy _final _read _write filename info on read value
+@effect/platform-node/NodePath	unstable	-	-	-	-
+@effect/platform-node/NodeRedis	unstable	redis#createClient	-	redis	-
+@effect/platform-node/NodeRuntime	unstable	-	-	-	runMain
+@effect/platform-node/NodeServices	unstable	-	-	-	-
+@effect/platform-node/NodeSink	unstable	-	-	-	fromWritable
+@effect/platform-node/NodeSocket	unstable	net#connect net#createConnection tls#connect	-	-	-
+@effect/platform-node/NodeSocketServer	unstable	net#createServer tls#createServer	-	-	IncomingMessage
+@effect/platform-node/NodeStdio	unstable	-	-	-	-
+@effect/platform-node/NodeStream	unstable	-	-	-	fromReadable toArrayBuffer toReadable toString
+@effect/platform-node/NodeTerminal	unstable	-	-	-	-
+@effect/platform-node/NodeWS	unstable	-	-	-	-
+@effect/platform-node/NodeWorker	unstable	-	-	-	-
+@effect/platform-node/NodeWorkerRunner	unstable	-	worker_threads	-	-
+@effect/platform-node/Undici	unstable	-	-	undici	CLOSED CLOSING CONNECTING OPEN add addAll addEventListener append arrayBuffer binaryType blob body bodyUsed bufferedAmount bytes cache cacheName caches clone close closeCode closed code colno connect credentials data default delete destination domain drop duplex entries error essence every expires extensions fetch filename filter find flatMap forEach formData get getAll getSetCookie has headers ignoreMethod ignoreSearch ignoreVary initMessageEvent integrity json keepalive keys lastEventId lineno map match matchAll message method mode name node ok onclose onerror onmessage onopen open opened origin parameters path ping pipeline ports protocol put readyState reason redirect redirected reduce referrer referrerPolicy removeEventListener request sameSite send set signal some source status statusText stream subtype take text textStream toArray type upgrade url value values wasClean window withCredentials
+@effect/platform-node-shared	unstable	-	-	-	-
+@effect/platform-node-shared/NodeAddressResolver	experimental	-	os	-	-
+@effect/platform-node-shared/NodeChildProcessProxy	unstable	-	-	-	run
+@effect/platform-node-shared/NodeChildProcessSpawner	unstable	-	child_process stream	-	commands
+@effect/platform-node-shared/NodeClusterSocket	unstable	-	-	-	-
+@effect/platform-node-shared/NodeCrypto	unstable	-	crypto	-	-
+@effect/platform-node-shared/NodeDatagramSocket	experimental	-	dgram dns net os	-	address onError port
+@effect/platform-node-shared/NodeDns	experimental	-	dns	-	lookup timeout tries
+@effect/platform-node-shared/NodeFileSystem	unstable	-	crypto fs os path	-	-
+@effect/platform-node-shared/NodeHttpCompression	unstable	-	stream zlib	-	-
+@effect/platform-node-shared/NodePath	unstable	-	path url	-	-
+@effect/platform-node-shared/NodeRuntime	unstable	-	-	-	runMain
+@effect/platform-node-shared/NodeSink	unstable	-	stream	-	fromWritable
+@effect/platform-node-shared/NodeSocket	unstable	-	buffer net tls	-	-
+@effect/platform-node-shared/NodeSocketServer	unstable	-	net tls	-	IncomingMessage
+@effect/platform-node-shared/NodeStdio	unstable	-	-	-	-
+@effect/platform-node-shared/NodeStream	unstable	-	stream string_decoder	-	fromReadable toArrayBuffer toReadable toString
+@effect/platform-node-shared/NodeTerminal	unstable	-	readline	-	-
+@effect/platform-node-shared/NodeWS	unstable	-	-	ws	-
+@effect/sql-clickhouse	unstable	-	-	-	-
+@effect/sql-clickhouse/ClickhouseClient	unstable	@clickhouse/client#createClient	crypto	@clickhouse/client	config
+@effect/sql-clickhouse/ClickhouseMigrator	unstable	-	-	-	createdAt id name run table
+@effect/sql-d1	unstable	-	-	-	-
+@effect/sql-d1/D1Client	unstable	-	-	-	config db
+@effect/sql-libsql	unstable	-	-	-	-
+@effect/sql-libsql/LibsqlClient	unstable	@libsql/client#createClient	-	@libsql/client	config
+@effect/sql-libsql/LibsqlMigrator	unstable	-	-	-	createdAt id name run table
+@effect/sql-mssql	unstable	-	-	tedious	-
+@effect/sql-mssql/MssqlClient	unstable	-	buffer	tedious	config database domain encrypt maxConnections password port requestTimeout server username
+@effect/sql-mssql/MssqlMigrator	unstable	-	-	-	createdAt id name run table
+@effect/sql-mssql/Parameter	unstable	-	-	-	name options type
+@effect/sql-mssql/Procedure	unstable	-	-	-	compile name params values
+@effect/sql-mysql2	unstable	-	-	-	-
+@effect/sql-mysql2/MysqlClient	unstable	mysql2#createPool	-	mysql2	config database host maxConnections password port url username
+@effect/sql-mysql2/MysqlMigrator	unstable	-	-	-	createdAt id name run table
+@effect/sql-pg	unstable	pg	-	-	-
+@effect/sql-pg/PgAuth	unstable	-	crypto	-	bytes iterations password salt
+@effect/sql-pg/PgClient	unstable	-	-	-	config database host idleTimeout json keepAlive listen maxConnections maxMessageSize password path port prepare stream types url username
+@effect/sql-pg/PgConnection	unstable	-	buffer crypto net tls	-	channel config database host keepAlive listen maxMessageSize name params password path payload port prepare query rows stream types url username values
+@effect/sql-pg/PgMigrator	unstable	-	buffer fs/promises os path tls	-	createdAt id name run table
+@effect/sql-pg/PgPool	unstable	-	-	-	config get idleTimeout maxConnections stats use
+@effect/sql-pg/PgProtocol	unstable	-	-	-	channel code column constraint data database detail encode file format hint int16 int32 line message method name parameters password payload pid position push query raw salt secret status table target type uint8 user value values
+@effect/sql-pg/PgTypes	unstable	-	-	-	array bool cidr date decode empty encode format int8 interval json lower name read register text time timestamp unregister upper value write
+@effect/sql-pglite	unstable	-	-	-	-
+@effect/sql-pglite/PgliteClient	unstable	@electric-sql/pglite#PGlite	-	@electric-sql/pglite	config json listen
+@effect/sql-pglite/PgliteMigrator	unstable	-	-	-	createdAt id name run table
+@effect/sql-sqlite-bun	unstable	-	-	-	-
+@effect/sql-sqlite-bun/SqliteClient	unstable	-	-	bun:sqlite	config create export filename loadExtension readonly
+@effect/sql-sqlite-bun/SqliteMigrator	unstable	-	-	-	createdAt id name run table
+@effect/sql-sqlite-do	unstable	-	-	-	-
+@effect/sql-sqlite-do/SqliteClient	unstable	-	-	-	config db storage
+@effect/sql-sqlite-do/SqliteMigrator	unstable	-	-	-	createdAt id name run table
+@effect/sql-sqlite-node	unstable	-	-	-	-
+@effect/sql-sqlite-node/SqliteClient	unstable	node:sqlite#DatabaseSync	sqlite	-	backup config filename loadExtension readonly remainingPages totalPages
+@effect/sql-sqlite-node/SqliteMigrator	unstable	-	-	-	createdAt id name run table
+@effect/sql-sqlite-react-native	unstable	-	-	-	-
+@effect/sql-sqlite-react-native/SqliteClient	unstable	-	-	@op-engineering/op-sqlite	config filename location
+@effect/sql-sqlite-react-native/SqliteMigrator	unstable	-	-	-	createdAt id name run table
+@effect/sql-sqlite-wasm	unstable	-	-	-	-
+@effect/sql-sqlite-wasm/OpfsWorker	unstable	-	-	-	dbName port run
+@effect/sql-sqlite-wasm/SqliteClient	unstable	-	-	-	config export worker
+@effect/sql-sqlite-wasm/SqliteMigrator	unstable	-	-	-	createdAt id name run table
+@effect/ui-devtools	experimental	-	-	-	-
+@effect/ui-devtools/DevTools	experimental	-	-	-	-
+@effect/ui-devtools/DevToolsHeadless	experimental	-	-	-	-
+@effect/ui-devtools/Inspector	experimental	-	-	-	active after back before changed children clear component diff end ended entries find forward id index instance key kind model name parent path reason rel remove resolve run start summary tag waiting
+@effect/ui-devtools/node	experimental	-	-	-	-
+@effect/ui-devtools/node/DevToolsServer	experimental	-	fs/promises http	-	defaultPort port size url
+@effect/ui-devtools/node/DevToolsVite	experimental	-	-	-	base config exclude load name parse position setup tag transform
+@effect/ui-native	experimental	-	-	-	-
+@effect/ui-native/Native	experimental	-	-	-	alignContent alignItems alignSelf altKey aspectRatio attach backfaceVisibility backgroundColor backgroundImage backgroundPosition backgroundRepeat backgroundSize blur borderBlockColor borderBlockEndColor borderBlockStartColor borderBottomColor borderBottomLeftRadius borderBottomRightRadius borderBottomWidth borderColor borderEndEndRadius borderEndStartRadius borderLeftColor borderLeftWidth borderRadius borderRightColor borderRightWidth borderStartEndRadius borderStartStartRadius borderStyle borderTopColor borderTopLeftRadius borderTopRightRadius borderTopWidth borderWidth bottom boxShadow boxSizing button buttons children clear click clientX clientY color columnGap commit component content ctrlKey cursor defaultValue detail direction display elevation end events filter flex flexBasis flexDirection flexGrow flexShrink flexWrap focus fontFamily fontSize fontStyle fontVariant fontVariationSettings fontWeight gap height input inset insetBlock insetBlockEnd insetBlockStart insetInline insetInlineEnd insetInlineStart isPrimary isolation justifyContent key layout left letterSpacing lineHeight lines margin marginBlock marginBlockEnd marginBlockStart marginBottom marginInline marginInlineEnd marginInlineStart marginLeft marginRight marginTop maxHeight maxLength maxWidth metaKey minHeight minWidth mixBlendMode module name offsetX offsetY on opacity outlineColor outlineOffset outlineStyle outlineWidth overflow padding paddingBlock paddingBlockEnd paddingBlockStart paddingBottom paddingInline paddingInlineEnd paddingInlineStart paddingLeft paddingRight paddingTop pageX pageY placeholder pointerEvents pointerId pointerType position pressure ref right role rowGap screenX screenY scroll set shadowColor shiftKey start style submit tags tangentialPressure text textAlign textDecorationColor textDecorationLine textDecorationStyle textTransform tiltX tiltY top transform transformOrigin twist value view width x y zIndex
+@effect/ui-native/NativeApp	experimental	-	-	react-native/Libraries/EventEmitter/RCTDeviceEventEmitter react-native/Libraries/StyleSheet/processColor react-native/Libraries/TurboModule/TurboModuleRegistry react-native/Libraries/Utilities/Platform	fallback query register
+@effect/ui-native/NativeHost	experimental	-	-	-	appendChild events first getBoundingClientRect host kind last parent pending tag value
+@effect/ui-native/NativeHttpClient	experimental	-	-	react-native/Libraries/Blob/URL react-native/Libraries/Network/FormData	-
+@effect/ui-native/NativeRouter	experimental	-	-	-	-
+@effect/ui-native/kit	experimental	-	-	-	alpha appearance axis backgroundColor body bottom cache cancelable capture checked children color colors disabled dx dy entries error headers height hidden label layout left load loaded method mode name offset orientation presentationStyle progress refresh requestClose right scale screen selected shape show size source state symbol threshold title top total transition uri value weight width
+@effect/ui-native/kit/AccessibilityInfo	experimental	-	-	-	changes focus isEnabled priority success
+@effect/ui-native/kit/ActivityIndicator	experimental	-	-	-	color layout size
+@effect/ui-native/kit/Alert	experimental	-	-	-	alert buttons cancelable defaultValue id login message prompt style text title type
+@effect/ui-native/kit/Animation	experimental	-	-	-	add config multiply opacity scroll set source style timing transform
+@effect/ui-native/kit/AppState	experimental	-	-	-	changes get
+@effect/ui-native/kit/Appearance	experimental	-	-	-	changes get
+@effect/ui-native/kit/BackHandler	experimental	-	-	-	exit
+@effect/ui-native/kit/Button	experimental	-	-	-	disabled label layout size symbol
+@effect/ui-native/kit/Css	experimental	-	-	-	backgroundImage backgroundPosition backgroundRepeat backgroundSize boxShadow color filter inset offsetX offsetY positions transform transformOrigin
+@effect/ui-native/kit/Dimensions	experimental	-	-	-	changes get height scale screen width window
+@effect/ui-native/kit/Drawer	experimental	-	-	-	layout offset state
+@effect/ui-native/kit/Glass	experimental	-	-	-	-
+@effect/ui-native/kit/I18nManager	experimental	-	-	-	get
+@effect/ui-native/kit/Image	experimental	-	-	-	body bottom cache error headers height left load loaded method progress right scale source top total uri width
+@effect/ui-native/kit/ImageBackground	experimental	-	-	-	-
+@effect/ui-native/kit/InputAccessory	experimental	-	-	-	backgroundColor children layout
+@effect/ui-native/kit/Keyboard	experimental	-	-	-	changes duration easing get height screenX screenY width
+@effect/ui-native/kit/KeyboardAvoidingView	experimental	-	-	-	-
+@effect/ui-native/kit/LayoutAnimation	experimental	-	-	-	create define delay delete duration property type update
+@effect/ui-native/kit/Link	experimental	-	-	-	-
+@effect/ui-native/kit/Linking	experimental	-	-	-	key urls value
+@effect/ui-native/kit/Modal	experimental	-	-	-	children layout orientation presentationStyle requestClose show
+@effect/ui-native/kit/Pan	experimental	-	-	-	axis cancelable capture dx dy threshold
+@effect/ui-native/kit/PermissionsAndroid	experimental	-	-	-	check message request title
+@effect/ui-native/kit/PlatformColor	experimental	-	-	-	fallback
+@effect/ui-native/kit/Pressable	experimental	-	-	-	alpha color disabled
+@effect/ui-native/kit/Progress	experimental	-	-	-	layout shape value
+@effect/ui-native/kit/RefreshControl	experimental	-	-	-	colors refresh size title
+@effect/ui-native/kit/SFSymbol	experimental	-	-	-	name size weight
+@effect/ui-native/kit/SafeArea	experimental	-	-	-	-
+@effect/ui-native/kit/Segmented	experimental	-	-	-	disabled layout selected size
+@effect/ui-native/kit/Share	experimental	-	-	-	share
+@effect/ui-native/kit/Stack	experimental	-	-	-	entries screen transition
+@effect/ui-native/kit/StackSwipe	experimental	-	-	-	-
+@effect/ui-native/kit/StackTransition	experimental	-	-	-	attach key ready width
+@effect/ui-native/kit/StatusBar	experimental	-	-	-	animated animation configure height hidden style
+@effect/ui-native/kit/Switch	experimental	-	-	-	appearance checked disabled layout
+@effect/ui-native/kit/Vibration	experimental	-	-	-	cancel pattern vibrate
+@effect/ui-native/kit/VirtualList	experimental	-	-	-	-
+@effect/ui-native/kit/VirtualView	experimental	-	-	-	children height hidden mode width
+@effect/ui-native/kit/WindowDragArea	experimental	-	-	-	-
+@effect/ui-native/kit/index	experimental	-	-	-	alpha appearance axis backgroundColor body bottom cache cancelable capture checked children color colors disabled dx dy entries error headers height hidden label layout left load loaded method mode name offset orientation presentationStyle progress refresh requestClose right scale screen selected shape show size source state symbol threshold title top total transition uri value weight width
+@effect/ui-native/networking	experimental	-	-	react-native/Libraries/Core/setUpXHR	-
+@effect/ui-native/node	experimental	-	-	-	-
+@effect/ui-native/node/NativeMetro	experimental	-	crypto fs module path url	react-native/package.json	entry external server
+@effect/ui-native/node/NativeVitest	experimental	-	path url	-	config name platform
+@effect/ui-native/testing	experimental	-	-	-	-
+@effect/ui-native/testing/TestDevice	experimental	-	-	-	buttons height id log resize scale width
+@effect/ui-opentui	experimental	-	-	-	-
+@effect/ui-opentui/OpenTui	experimental	-	-	-	a alt b blur box button children code component ctrl diff direction eventType focus height href index input key lineNumber meta name options placeholder ref repeat scroll select selectedIndex sequence shift span status style tags text title value visible width x y
+@effect/ui-opentui/OpenTuiCommand	experimental	-	-	-	blur focus measure scrollBy scrollTo
+@effect/ui-opentui/OpenTuiHost	experimental	-	-	@opentui/core	clipboard fallback head query run
+@effect/ui-opentui/OpenTuiKeyboard	experimental	-	-	-	ctrl key message meta repeat shift
+@effect/ui-opentui/OpenTuiSubscription	experimental	-	-	-	listen resize
+@effect/ui-opentui/testing	experimental	-	-	-	-
+@effect/ui-opentui/testing/OpenTuiPlay	experimental	-	-	-	click expect resize scroll select type
+@effect/ui-opentui/testing/OpenTuiTest	experimental	-	-	@opentui/core/testing	click clipboard resize root setup
+@effect/ui-opentui/testing/TestOpenTuiEvents	experimental	-	-	-	clear clipboard node rect resize value
+@effect/vitest	unstable	vitest#it	-	vitest	beforeEach effect
+@effect/vitest/utils	unstable	-	assert	vitest	deepStrictEqual doesNotThrow fail notDeepStrictEqual strictEqual throws
+effect	stable	-	-	-	Console identity pipe
+effect/Arbitrary	unstable	-	-	-	all array check concurrency count error filter flags flatMap map maxLength minLength path reason sample seed size source
+effect/Array	stable	Array.at Array.concat Array.flat Array.from Array.includes Array.of Array.with Map.groupBy Object.groupBy	-	-	append bind contains copy drop empty every extend filter flatMap flatten forEach get group head init isArray join last length map match max min modify of pad prepend range reduce remove replace reverse rotate some sort span take type unzip window
+effect/BigDecimal	stable	-	-	-	equals format max min multiply normalize scale sign truncate value
+effect/BigInt	stable	-	-	-	max min multiply sign
+effect/Boolean	stable	-	-	-	every match some
+effect/Brand	stable	-	-	-	all check is issue message name result toString
+effect/ByteSize	unstable	-	-	-	bytes equals format max min times
+effect/Bytes	unstable	Buffer.concat	-	-	concat
+effect/Cache	stable	-	-	-	capacity entries get has keys lookup map refresh set size values
+effect/Cause	stable	-	-	-	done empty error fail map value
+effect/Channel	stable	TransformStream	-	-	bind buffer callback concat empty end endSync fail filter flatMap flatten identity ignore map merge onError pipeTo repeat retry suspend sync tap
+effect/ChannelSchema	unstable	-	-	-	decode duplex encode
+effect/Chunk	stable	-	-	-	append compact contains depth drop empty every filter flatMap flatten forEach get head join last left length map modify of prepend range reduce remove replace reverse right size some sort take toArray type unzip
+effect/Clock	stable	perf_hooks#performance.now performance.now process#hrtime process.hrtime process.hrtime.bigint	-	-	-
+effect/Codegen	experimental	-	-	-	add attributes code declare define join kind local module name print scope toString
+effect/Combiner	stable	-	-	-	first last max min
+effect/Config	stable	cloudflare:workers#env import.meta.env	-	-	URL all cause fail flatMap map message name parse toString
+effect/ConfigProvider	stable	process#loadEnvFile process.loadEnvFile util#parseEnv	-	-	load
+effect/Console	stable	-	-	-	Console assert clear count countReset debug dir dirxml error group groupCollapsed groupEnd info log table time timeEnd timeLog trace warn
+effect/Context	stable	cloudflare:workers#exports	-	-	add context defaultValue empty get isContext key merge of use
+effect/Cron	stable	-	-	-	equals format match parse sequence
+effect/Data	stable	-	-	-	-
+effect/DateTime	stable	Date.UTC Date.parse Intl.DateTimeFormat	-	-	add format match max min now
+effect/Deferred	stable	Promise.withResolvers	-	-	complete done effect fail sync
+effect/Differ	stable	-	-	-	diff empty
+effect/Duration	stable	-	-	-	equals format match max min times value
+effect/Effect	stable	AbortSignal.timeout Promise.reject Promise.resolve Promise.try process#nextTick process.nextTick queueMicrotask reportError setImmediate throw new Error util#callbackify util#promisify	-	-	all as attempt bind callback context delay exit fail filter flatMap flatten fn forEach head ignore log map match now onError promise reduce repeat request result retry sandbox scope service signal start suspend sync tap timeout track type validate void
+effect/Effectable	stable	-	-	-	-
+effect/Equal	stable	util#isDeepStrictEqual	-	-	equals symbol
+effect/Equivalence	stable	-	-	-	strictEqual type
+effect/ErrorReporter	unstable	-	-	-	attributes ignore report
+effect/ExecutionPlan	unstable	-	-	-	attempt cause duration merge
+effect/Exit	stable	-	-	-	cause fail map match value void
+effect/Fiber	stable	clearImmediate clearInterval clearTimeout	-	-	cache context id join
+effect/FiberDiagnostics	experimental	-	-	-	cause changes parent pending snapshot stats watch
+effect/FiberHandle	stable	-	-	-	clear get join run set state
+effect/FiberMap	stable	-	-	-	clear get has join remove run set size state
+effect/FiberSet	stable	-	-	-	add clear join run size state
+effect/FileSystem	unstable	-	-	-	access chmod chown copy copyFile exists glob isFile link lstat name open read readFile recursive remove rename seek stat stream symlink sync truncate type utimes watch write writeFile
+effect/Filter	stable	-	-	-	bigint compose date equals has map number reason string symbol
+effect/Formatter	stable	-	-	-	format
+effect/Function	stable	-	-	-	compose identity pipe type
+effect/Glob	experimental	-	-	-	dot escape match pattern
+effect/Graph	unstable	-	-	-	capacity compose cost data direction entries index isConnected left limit mutable nodes path paths reverse right source start target type value values
+effect/HKT	stable	-	-	-	-
+effect/Hash	stable	-	-	-	array hash number string symbol
+effect/HashMap	stable	-	-	-	compact empty entries every filter flatMap forEach get has keys map modify reduce remove set size some values
+effect/HashRing	unstable	-	-	-	add get has nodes remove
+effect/HashSet	stable	Set	-	-	add empty every filter has map reduce remove size some
+effect/IgnoreFile	experimental	-	-	-	-
+effect/Inspectable	stable	util#inspect	-	-	toJSON toString
+effect/Iterable	stable	-	-	-	append contains drop empty filter flatMap flatten forEach group head map of prepend range reduce repeat size some take
+effect/JsonPatch	stable	-	-	-	get
+effect/JsonPointer	stable	-	-	-	-
+effect/JsonSchema	stable	-	-	-	-
+effect/Latch	stable	-	-	-	close isOpen open release
+effect/Layer	stable	-	-	-	effect empty flatMap get merge mock span suspend sync tap
+effect/LayerMap	unstable	-	-	-	get
+effect/LayerRef	unstable	-	-	-	get refresh
+effect/LogLevel	stable	-	-	-	isEnabled values
+effect/Logger	stable	util#debuglog	-	-	cause date log map message
+effect/ManagedRuntime	stable	-	-	-	context dispose scope
+effect/Match	stable	-	-	-	add bigint date evaluate fn is number record result select string symbol tag tags type value
+effect/Metric	stable	-	-	-	attributes count counter description frequency histogram id incremental max min modify remove snapshot summary type update value
+effect/MutableHashMap	stable	Map	-	-	clear empty forEach get has keys modify remove set size values
+effect/MutableHashSet	stable	-	-	-	add clear empty has remove size
+effect/MutableList	stable	-	-	-	append clear filter head length prepend remove take toArray
+effect/MutableRef	stable	-	-	-	get set toggle update
+effect/Newtype	unstable	-	-	-	value
+effect/NonEmptyIterable	stable	-	-	-	-
+effect/Number	stable	Math.max Math.min Math.sign Number.parseFloat parseFloat	-	-	max min multiply parse sign
+effect/Optic	stable	-	-	-	check compose entries forEach get getAll id key modify replace set some success tag
+effect/Option	stable	-	-	-	all as bind contains exists filter flatMap flatten map match product some tap toArray type value void
+effect/Order	stable	-	-	-	max min type
+effect/Ordering	stable	-	-	-	match reverse
+effect/PartitionedSemaphore	unstable	-	-	-	capacity release take
+effect/Path	unstable	process#cwd process.cwd	-	-	basename dirname extname format isAbsolute join normalize parse relative resolve toNamespacedPath
+effect/PathFilter	unstable	-	-	-	concat default empty exclude match rules scope select subtree
+effect/Pipeable	stable	-	-	-	pipe
+effect/PlatformError	unstable	-	-	-	message
+effect/Pool	stable	-	-	-	concurrency config exit get idle items max maxSize min pending release run scope state stats strategy usage use used
+effect/Predicate	stable	Error.isError util/types#isDate util/types#isMap util/types#isPromise util/types#isRegExp util/types#isSet util/types#isUint8Array	-	-	compose every isDate isMap isPromise isRegExp isSet isUint8Array some type
+effect/PrimaryKey	stable	-	-	-	symbol value
+effect/PubSub	stable	events	-	-	capacity end ended publish scope size strategy subscribe take
+effect/Pull	stable	-	-	-	-
+effect/Queue	stable	-	-	-	capacity clear end fail flush size state strategy take
+effect/Random	stable	-	-	-	-
+effect/Rational	unstable	-	-	-	equals format max min multiply sign
+effect/RcMap	stable	-	-	-	capacity context get has keys lookup scope state
+effect/RcRef	stable	-	-	-	get
+effect/Record	stable	-	-	-	empty every filter get has keys map modify reduce remove replace set size some type values
+effect/Redactable	stable	-	-	-	-
+effect/Redacted	stable	-	-	-	label value
+effect/Reducer	stable	-	-	-	initialValue
+effect/Ref	stable	-	-	-	get modify ref set update
+effect/References	stable	-	-	-	name parent stack
+effect/RegExp	stable	RegExp.escape	-	-	escape isRegExp
+effect/Request	stable	-	-	-	complete context fail of request
+effect/RequestResolver	stable	-	-	-	delay persisted runAll
+effect/Resource	stable	-	-	-	get refresh
+effect/Result	stable	-	-	-	all bind fail flatMap map match merge success tap type void
+effect/Runtime	stable	-	-	-	-
+effect/Schedule	stable	-	-	-	attempt concat duration identity input map max min now once output start tap
+effect/Scheduler	stable	-	-	-	flush setImmediate
+effect/Schema	stable	Number.parseInt Uint8Array.fromBase64 Uint8Array.fromHex decodeURIComponent encodeURIComponent parseInt zod#parse zod#safeParse	-	-	URL check compose declare decode elements encode error extend from identifier is isAscii key link match members message mutable node required success suspend tag to toJSON toString transform type value
+effect/SchemaAST	stable	-	-	-	abort aborted checks concurrency elements mode name number options resolve run string symbol to type types void
+effect/SchemaGetter	stable	-	-	-	compose fail map required run transform
+effect/SchemaIssue	stable	-	-	-	filter issue path
+effect/SchemaParser	stable	-	-	-	is
+effect/SchemaRepresentation	stable	-	-	-	aborted checks content elements id identifier name options patterns payload symbol type types
+effect/SchemaTransformation	stable	-	-	-	decode encode transform
+effect/Scope	stable	-	-	-	close fork parent state strategy use
+effect/ScopedCache	stable	-	-	-	capacity entries get has keys lookup refresh scope set size state values
+effect/ScopedRef	stable	-	-	-	get set
+effect/SemVer	unstable	semver#parse	-	-	equals format max min parse release
+effect/SemVerRange	unstable	semver#maxSatisfying semver#minSatisfying semver#satisfies	-	-	exact format matches parse
+effect/Semaphore	stable	-	-	-	release resize take
+effect/Sink	stable	WritableStream	-	-	as count every fail find flatMap forEach head last map reduce some suspend sync take transform
+effect/StandardSchema	stable	-	-	-	-
+effect/Stdio	unstable	process#stderr process#stdin process#stdout process.stderr process.stdin process.stdout	-	-	args stderr stdin stdout
+effect/Stream	stable	ReadableStream ReadableStream.from TextDecoderStream TextEncoderStream addEventListener removeEventListener stream/consumers string_decoder	-	-	addEventListener aggregate as bind broadcast buffer callback changes channel concat drop empty fail filter flatMap flatten ignore iterate map merge onError pipeThrough prepend range removeEventListener repeat result retry run service share suspend sync take tap tick timeout type
+effect/String	stable	String.isWellFormed String.toWellFormed	-	-	concat empty includes indexOf lastIndexOf length match matchAll normalize repeat replace search slice
+effect/Struct	stable	Object.assign	-	-	assign get keys map
+effect/SubscriptionRef	stable	-	-	-	changes get modify set update value
+effect/Supervisor	experimental	-	-	-	-
+effect/Symbol	stable	-	-	-	-
+effect/SynchronizedRef	stable	-	-	-	get modify set update
+effect/Take	stable	-	-	-	-
+effect/Terminal	unstable	prompt readline readline/promises tty	-	-	columns ctrl display input key meta name rows shift size
+effect/TextDiff	experimental	-	-	-	diff items lines ranges text
+effect/Tracer	stable	-	-	-	attributes captureStackTrace context end event events kind level links name parent root span startTime status
+effect/Trie	stable	-	-	-	compact empty entries filter forEach get has keys map modify reduce remove size values
+effect/Tuple	stable	-	-	-	get map
+effect/TxChunk	unstable	-	-	-	append concat drop empty filter get map modify prepend ref set size slice take update
+effect/TxDeferred	stable	-	-	-	done fail ref
+effect/TxHashMap	stable	-	-	-	clear compact empty entries every filter flatMap forEach get has keys map modify reduce ref remove set size snapshot some values
+effect/TxHashSet	stable	-	-	-	add clear empty every filter has map reduce ref remove size some
+effect/TxPriorityQueue	stable	-	-	-	empty ref size take toArray
+effect/TxPubSub	stable	-	-	-	capacity publish size strategy subscribe
+effect/TxQueue	stable	-	-	-	capacity clear end fail isOpen items size strategy take
+effect/TxReentrantLock	stable	-	-	-	locked
+effect/TxRef	stable	-	-	-	get modify pending set update value version
+effect/TxSemaphore	stable	-	-	-	capacity release
+effect/TxSubscriptionRef	stable	-	-	-	changes get modify set update
+effect/Types	stable	-	-	-	-
+effect/UndefinedOr	stable	-	-	-	map match
+effect/Unify	stable	-	-	-	-
+effect/Utils	stable	-	-	-	-
+effect/Version	unstable	-	-	-	-
+effect/ai	unstable	-	-	-	-
+effect/ai/AgUi	experimental	-	-	-	-
+effect/ai/AgUiSchema	experimental	-	-	-	-
+effect/ai/AgUiServer	experimental	-	-	-	agent endpoint run
+effect/ai/AiError	unstable	-	-	-	cause message
+effect/ai/AnthropicStructuredOutput	unstable	-	-	-	-
+effect/ai/Chat	unstable	-	-	-	empty export history id save
+effect/ai/Decision	unstable	-	-	-	bottom box confidence description image input label left rate reason right top
+effect/ai/DecisionModel	unstable	-	-	-	box confidence data id image images input label metadata path state usage
+effect/ai/EmbeddingModel	unstable	-	-	-	inputs results usage
+effect/ai/IdGenerator	unstable	-	-	-	prefix size
+effect/ai/LanguageModel	unstable	-	-	-	concurrency content prompt span text usage value
+effect/ai/McpClient	experimental	-	-	-	getPrompt protocol request stdio
+effect/ai/McpClientError	experimental	-	-	-	cause message
+effect/ai/McpProtocol	unstable	-	-	-	decode encode payload prefix requests tag transport
+effect/ai/McpSchema	unstable	-	-	-	empty name
+effect/ai/McpServer	unstable	-	-	-	files headers kind list method payload prompt resource run sessionId target ttl type uri visibility
+effect/ai/McpTest	unstable	-	-	-	complete getPrompt ping server subscribe unsubscribe
+effect/ai/Model	unstable	-	-	-	provider
+effect/ai/OpenAiStructuredOutput	unstable	-	-	-	-
+effect/ai/Prompt	unstable	-	-	-	concat content data empty fileName id name options params reason result role text type
+effect/ai/Response	unstable	-	-	-	data error fileName id metadata name params reason response result text timestamp title type url usage
+effect/ai/ResponseIdTracker	unstable	-	-	-	prompt
+effect/ai/Skill	unstable	-	-	-	-
+effect/ai/Telemetry	unstable	-	-	-	id model name seed type
+effect/ai/Tokenizer	unstable	-	-	-	truncate
+effect/ai/Tool	unstable	-	-	-	args context description execution id name result setParameters
+effect/ai/Toolkit	unstable	-	-	-	empty handle merge of
+effect/ai/TranscriptionModel	unstable	-	-	-	audio channels data duration encoding end fileName final format id language metadata sampleRate start text usage
+effect/ai/WorkloadIdentity	unstable	-	-	-	-
+effect/chat	unstable	-	-	-	-
+effect/chat/Chat	unstable	-	-	-	-
+effect/chat/ChatAdapter	unstable	-	-	-	append content contentType createdAt delete download history id kind limits measure name opener parent platform post raw start stop timestamp
+effect/chat/ChatError	unstable	-	-	-	cause message retry toJSON
+effect/chat/ChatEvent	unstable	-	-	-	-
+effect/chat/ChatHandler	unstable	-	-	-	-
+effect/chat/ChatInteraction	unstable	-	-	-	add button close defer description group handle id kind label maxLength merge metadata minLength of open options placeholder raw respond select style text title value values
+effect/chat/ChatMarkdown	unstable	-	-	-	kind message overflow post stream text timestamp toJSON transport
+effect/chat/ChatMessage	unstable	-	-	-	-
+effect/chat/ChatTest	unstable	-	-	-	click files message submit
+effect/chat/ChatThread	unstable	-	-	-	equals toString
+effect/chat/ChatUi	unstable	-	-	-	-
+effect/cli	unstable	util#parseArgs	-	-	-
+effect/cli/Argument	unstable	-	-	-	filter map
+effect/cli/CliConfig	unstable	-	-	-	-
+effect/cli/CliError	unstable	-	-	-	message
+effect/cli/CliOutput	unstable	-	-	-	displayWidth
+effect/cli/Command	unstable	-	-	-	arguments description flags name run validate
+effect/cli/CommandSpec	unstable	-	-	-	arguments description flags group hidden max min name path required resolve scope type
+effect/cli/Completions	unstable	-	-	-	arguments description flags name required short type
+effect/cli/Flag	unstable	-	-	-	filter map
+effect/cli/GlobalFlag	unstable	-	-	-	flag id run version
+effect/cli/HelpDoc	unstable	-	-	-	args commands description flags group name required type usage
+effect/cli/Param	unstable	-	-	-	arguments description f fallback filter flags hidden kind map max min name parse
+effect/cli/Primitive	unstable	-	-	-	getTypeName parse
+effect/cli/Prompt	unstable	-	-	-	active all clear colors default description disabled filter flatMap initial label map max message min placeholder pointer precision prefix process run selected tick title type validate value
+effect/cli/TerminalCapabilities	unstable	-	-	-	-
+effect/cluster	unstable	-	-	-	-
+effect/cluster/ClusterCron	unstable	-	-	-	-
+effect/cluster/ClusterError	unstable	-	-	-	is
+effect/cluster/ClusterMetrics	unstable	-	-	-	-
+effect/cluster/ClusterSchema	unstable	-	-	-	-
+effect/cluster/ClusterWorkflowEngine	unstable	-	-	-	-
+effect/cluster/DeliverAt	unstable	-	-	-	symbol
+effect/cluster/Entity	unstable	-	-	-	complete fail keepAlive of protocol type
+effect/cluster/EntityAddress	unstable	-	-	-	toString
+effect/cluster/EntityId	unstable	-	-	-	-
+effect/cluster/EntityProxy	unstable	-	-	-	-
+effect/cluster/EntityProxyServer	unstable	-	-	-	-
+effect/cluster/EntityResource	unstable	-	-	-	close get
+effect/cluster/EntityType	unstable	-	-	-	-
+effect/cluster/Envelope	unstable	-	-	-	address headers id payload primaryKey requestId tag
+effect/cluster/HttpRunner	unstable	-	-	-	-
+effect/cluster/K8sHttpClient	unstable	-	-	-	-
+effect/cluster/K8sTypes	unstable	-	-	-	add args conditions containerName controller directory divisor drop effect env exec exitCode group host hostname image items key kind labels level limits message metadata mode name namespace nodeName operator options path phase port ports preference prefix priority protocol readOnly ready reason requests resize resource role scheme secret selector server service signal source sources startTime state status stdin system time type uid user value values volume waiting weight
+effect/cluster/MachineId	unstable	-	-	-	-
+effect/cluster/Message	unstable	-	-	-	serialize
+effect/cluster/MessageRetention	unstable	-	-	-	-
+effect/cluster/MessageStorage	unstable	-	-	-	-
+effect/cluster/Reply	unstable	-	-	-	exit id is requestId sequence serialize transform values
+effect/cluster/Runner	unstable	-	-	-	format toString
+effect/cluster/RunnerAddress	unstable	-	-	-	toString
+effect/cluster/RunnerHealth	unstable	-	-	-	-
+effect/cluster/RunnerServer	unstable	-	-	-	-
+effect/cluster/RunnerStorage	unstable	-	-	-	refresh register release unregister
+effect/cluster/Runners	unstable	-	-	-	-
+effect/cluster/ShardId	unstable	-	-	-	group id toString
+effect/cluster/Sharding	unstable	-	-	-	-
+effect/cluster/ShardingConfig	unstable	-	-	-	config
+effect/cluster/ShardingRegistrationEvent	unstable	-	-	-	address match
+effect/cluster/SingleRunner	unstable	-	-	-	-
+effect/cluster/Singleton	unstable	-	-	-	-
+effect/cluster/SingletonAddress	unstable	-	-	-	-
+effect/cluster/Snowflake	unstable	-	-	-	dateTime sequence timestamp
+effect/cluster/SocketRunner	unstable	-	-	-	-
+effect/cluster/SqlMessageStorage	unstable	-	-	-	-
+effect/cluster/SqlRunnerStorage	unstable	-	-	-	-
+effect/cluster/TestRunner	unstable	-	-	-	-
+effect/crypto	unstable	crypto.subtle crypto.subtle.generateKey	-	-	-
+effect/crypto/Aead	unstable	-	-	-	algorithm decrypt encrypt implementation key keyLength name
+effect/crypto/Cipher	unstable	crypto.subtle.decrypt crypto.subtle.encrypt	-	-	algorithm key keyLength mode name
+effect/crypto/CryptoError	unstable	-	-	-	cause message
+effect/crypto/Digest	unstable	crypto.subtle.digest	-	-	implementation name outputLength
+effect/crypto/Kdf	unstable	crypto.subtle.deriveBits crypto.subtle.deriveKey	-	-	hash hkdf iterations memory name parallelism passes pbkdf2
+effect/crypto/KeyAgreement	unstable	-	-	-	algorithm name namedCurve privateKey publicKey
+effect/crypto/KeyFormat	unstable	crypto.subtle.exportKey crypto.subtle.importKey	-	-	alg crv d dp dq e encode ext k key_ops kty n oth p pem q qi use x y
+effect/crypto/KeyWrap	unstable	crypto.subtle.unwrapKey crypto.subtle.wrapKey	-	-	algorithm hash key keyLength modulusLength name privateKey publicKey
+effect/crypto/Mac	unstable	-	-	-	algorithm hash key name timingSafeEqual
+effect/crypto/Password	unstable	-	-	-	algorithm decode encode hash salt
+effect/crypto/SecureRandom	unstable	crypto.getRandomValues	-	-	-
+effect/crypto/Signature	unstable	crypto.subtle.sign crypto.subtle.verify	-	-	algorithm hash modulusLength name namedCurve privateKey publicKey saltLength
+effect/crypto/WebCrypto	unstable	-	-	-	algorithm extractable type usages
+effect/devtools	unstable	-	-	-	-
+effect/devtools/DevTools	unstable	-	-	-	-
+effect/devtools/DevToolsClient	unstable	-	-	-	-
+effect/devtools/DevToolsSchema	unstable	-	-	-	attributes name parent status
+effect/devtools/DevToolsServer	unstable	-	-	-	run send
+effect/encoding	unstable	-	-	-	-
+effect/encoding/Base64	stable	-	-	-	decode encode
+effect/encoding/Base64Url	stable	-	-	-	decode encode
+effect/encoding/Csv	unstable	-	-	-	columns decode encode headers
+effect/encoding/EncodingError	stable	-	-	-	-
+effect/encoding/Hex	stable	-	-	-	decode encode
+effect/encoding/Ini	unstable	-	-	-	parse
+effect/encoding/Json5	unstable	json5#parse	-	-	parse
+effect/encoding/JsonArray	unstable	-	-	-	decode encode maxDepth pointer
+effect/encoding/Jsonc	unstable	-	-	-	parse
+effect/encoding/Ndjson	unstable	-	-	-	decode duplex encode message
+effect/encoding/SchemaBinary	unstable	-	-	-	decode dictionary duplex encode end endSync fingerprint int32 int64 uint32 uint64
+effect/encoding/Sse	unstable	EventSource	-	-	data decode encode event filter id is message reset write
+effect/encoding/Tar	unstable	-	-	-	body decode directory encode file gid header mode mtime path size symlink type uid
+effect/encoding/Toml	unstable	-	-	-	parse
+effect/encoding/Xml	experimental	-	-	-	attributes children column data decode elements encode encoding line localName maxDepth name namespace parent positions publicId systemId target text version
+effect/encoding/Yaml	unstable	yaml#parse yaml#stringify	-	-	parse stringify
+effect/encoding/Zip	experimental	-	-	-	body content decode directory encode file header method mode mtime path size type
+effect/eventlog	unstable	-	-	-	-
+effect/eventlog/Event	unstable	-	-	-	error payload primaryKey success tag
+effect/eventlog/EventGroup	unstable	-	-	-	add empty events
+effect/eventlog/EventJournal	unstable	-	-	-	createdAt sequence
+effect/eventlog/EventLog	unstable	-	-	-	context group groups handle
+effect/eventlog/EventLogEncryption	unstable	-	-	-	-
+effect/eventlog/EventLogMessage	unstable	-	-	-	chunkSize decode encode is join
+effect/eventlog/EventLogRemote	unstable	-	-	-	abort commit fetch identity input is status upload
+effect/eventlog/EventLogServer	unstable	-	-	-	filter track
+effect/eventlog/EventLogServerEncrypted	unstable	-	-	-	abort active base commit config fetch head history rollback sequence status
+effect/eventlog/EventLogServerUnencrypted	unstable	-	-	-	-
+effect/eventlog/EventLogSessionAuth	unstable	-	-	-	challenge publicKey remoteId
+effect/eventlog/EventRow	unstable	-	-	-	error payload primaryKey remove set success tag
+effect/eventlog/SqlEventJournal	unstable	-	-	-	-
+effect/eventlog/SqlEventLogServerEncrypted	unstable	-	-	-	-
+effect/eventlog/SqlEventLogServerUnencrypted	unstable	-	-	-	-
+effect/graphql	experimental	-	-	-	-
+effect/graphql/GraphQL	experimental	-	-	-	document kind name query result variables
+effect/graphql/GraphQLClient	experimental	-	-	-	data headers items nodes
+effect/graphql/GraphQLClientError	experimental	-	-	-	cause headers message status
+effect/graphql/GraphQLGroup	experimental	-	-	-	merge
+effect/graphql/GraphQLMiddleware	experimental	-	-	-	key subscribe
+effect/graphql/GraphQLProtocol	experimental	-	-	-	extensions headers kind query variables
+effect/graphql/GraphQLResolver	experimental	-	-	-	ordered request
+effect/http	unstable	-	-	-	-
+effect/http-api	unstable	-	-	-	-
+effect/http-api/HttpApi	unstable	-	-	-	add groups identifier prefix
+effect/http-api/HttpApiBuilder	unstable	-	-	-	endpoint group handle
+effect/http-api/HttpApiClient	unstable	-	-	-	endpoint group headers socket
+effect/http-api/HttpApiClientError	unstable	-	-	-	message wrap
+effect/http-api/HttpApiEndpoint	unstable	-	-	-	delete error get head headers identifier method options params path payload post prefix put query success
+effect/http-api/HttpApiError	unstable	-	-	-	detail instance is message name status title type wrap
+effect/http-api/HttpApiGroup	unstable	-	-	-	add identifier key prefix
+effect/http-api/HttpApiMiddleware	unstable	-	-	-	error id
+effect/http-api/HttpApiScalar	unstable	-	-	-	-
+effect/http-api/HttpApiSchema	unstable	-	-	-	body contentType error events headers keepAlive mode protocol status
+effect/http-api/HttpApiSecurity	unstable	-	-	-	key password scheme username
+effect/http-api/HttpApiSwagger	unstable	-	-	-	-
+effect/http-api/HttpApiTest	unstable	-	-	-	groups
+effect/http-api/OpenApi	unstable	-	-	-	content default description headers info name parameters paths required scheme summary tags title type url variables version
+effect/http/Cookies	unstable	document.cookie	-	-	cookies empty get merge message name options remove set value
+effect/http/Etag	unstable	-	-	-	toString value
+effect/http/FetchHttpClient	unstable	-	-	-	-
+effect/http/FindMyWay	unstable	-	-	-	all caseSensitive find has on params searchParams
+effect/http/Headers	unstable	Headers	-	-	append dateTime duration empty get has merge message params rel remove set target
+effect/http/HttpBody	unstable	-	-	-	body contentType empty file formData json raw stream text toJSON
+effect/http/HttpClient	unstable	XMLHttpRequest	-	-	get head options post put query retry tap timeout transform withScope
+effect/http/HttpClientError	unstable	-	-	-	message request response toJSON
+effect/http/HttpClientRequest	unstable	Request	-	-	accept appendHeader body delete empty fromWeb get hash head headers method modify options post put query removeHeader setBody setHeader setHeaders toWeb trace upgrade url
+effect/http/HttpClientResponse	unstable	-	-	-	cookies formData fromWeb link links request status stream toWeb upgrade url
+effect/http/HttpEffect	unstable	-	-	-	-
+effect/http/HttpIncomingMessage	unstable	-	-	-	arrayBuffer headers inspect json remoteAddress stream text
+effect/http/HttpMethod	unstable	-	-	-	all hasBody
+effect/http/HttpMiddleware	unstable	-	-	-	-
+effect/http/HttpPlatform	unstable	-	-	-	level
+effect/http/HttpRouter	unstable	-	-	-	add addAll kind method params path prefix type use
+effect/http/HttpServer	unstable	-	-	-	-
+effect/http/HttpServerError	unstable	-	-	-	message request response stack
+effect/http/HttpServerRequest	unstable	-	-	-	cookies fromWeb method modify protocol source toWeb upgrade url
+effect/http/HttpServerRespondable	unstable	-	-	-	symbol
+effect/http/HttpServerResponse	unstable	Response Response.error Response.json Response.redirect	-	-	appendHeader body contentType cookies empty file formData fromWeb headers json raw redirect removeHeader setBody setHeader setHeaders setStatus status statusText stream text toWeb
+effect/http/HttpStaticServer	unstable	-	-	-	-
+effect/http/HttpStatus	unstable	-	-	-	-
+effect/http/HttpTraceContext	unstable	-	-	-	properties value
+effect/http/Mime	unstable	-	-	-	getExtension getType
+effect/http/Multipart	unstable	-	-	-	content contentType isFile key message name path value
+effect/http/MultipartParser	unstable	-	-	-	contentType end filename headers name write
+effect/http/MultipartParser/HeadersParser	unstable	-	-	-	headers reason
+effect/http/MultipartParser/Search	unstable	-	-	-	-
+effect/http/ProblemDetails	unstable	-	-	-	contentType detail instance status title type
+effect/http/Template	unstable	-	-	-	stream
+effect/http/Url	unstable	URL URL.canParse URL.parse url	-	-	setHost
+effect/http/UrlParams	unstable	URLSearchParams querystring	-	-	append empty getAll params remove set toString transform
+effect/jose	unstable	jose	-	-	-
+effect/jose/JoseError	unstable	-	-	-	cause message
+effect/jose/Jwe	unstable	-	-	-	alg decrypt encrypt key
+effect/jose/Jwk	unstable	-	-	-	algorithm generateKeyPair key modulusLength privateKey publicKey
+effect/jose/Jwks	unstable	-	-	-	algorithm filter maxKeys timeout url
+effect/jose/Jws	unstable	-	-	-	alg payload sign verify
+effect/jose/Jwt	unstable	-	-	-	decrypt encrypt issuer key sign subject verify
+effect/net	unstable	-	-	-	-
+effect/net/AddressResolver	experimental	-	-	-	family
+effect/net/Dns	experimental	dns#lookup dns#resolve dns#resolve4 dns#resolve6 dns#resolveCaa dns#resolveCname dns#resolveMx dns#resolveNaptr dns#resolveNs dns#resolvePtr dns#resolveSoa dns#resolveSrv dns#resolveTlsa dns#resolveTxt dns#reverse dns/promises#lookup dns/promises#resolve dns/promises#resolve4 dns/promises#resolve6 dns/promises#resolveCaa dns/promises#resolveCname dns/promises#resolveMx dns/promises#resolveNaptr dns/promises#resolveNs dns/promises#resolvePtr dns/promises#resolveSoa dns/promises#resolveSrv dns/promises#resolveTlsa dns/promises#resolveTxt dns/promises#reverse	-	-	address certUsage critical data exchange expire family flags host message order port preference priority refresh regexp replacement retry selector serial service tag target value weight
+effect/net/Host	experimental	-	-	-	host port
+effect/net/IpInterface	unstable	cidr-tools#parseCidr ip-cidr#isValidCIDR ipaddr.js#parseCIDR	-	-	address format
+effect/net/IpNetwork	unstable	-	-	-	address contains format
+effect/net/NetAddress	unstable	ip-cidr#isValidAddress ipaddr.js#parse net#isIP net#isIPv4 net#isIPv6	-	-	address family match path port scopeid width
+effect/observability	unstable	-	-	-	-
+effect/observability/Otlp	unstable	-	-	-	-
+effect/observability/OtlpExporter	unstable	-	-	-	-
+effect/observability/OtlpLogger	unstable	-	-	-	-
+effect/observability/OtlpMetrics	unstable	-	-	-	-
+effect/observability/OtlpProxy	unstable	-	-	-	-
+effect/observability/OtlpResource	unstable	-	-	-	attributes high key low stringValue value values
+effect/observability/OtlpSerialization	unstable	-	-	-	-
+effect/observability/OtlpTracer	unstable	-	-	-	resource scope
+effect/observability/PrometheusMetrics	unstable	-	-	-	format path prefix
+effect/persistence	unstable	-	-	-	-
+effect/persistence/CircuitBreaker	experimental	-	-	-	message rate state success transition
+effect/persistence/KeyValueStore	unstable	localStorage sessionStorage	-	-	clear get has keys modify prefix remove set size table
+effect/persistence/Persistable	unstable	-	-	-	symbol
+effect/persistence/PersistedCache	unstable	-	-	-	get
+effect/persistence/PersistedQueue	unstable	-	-	-	take
+effect/persistence/Persistence	unstable	-	-	-	clear get remove set
+effect/persistence/RateLimiter	unstable	-	-	-	delay key limit message phase status tokens
+effect/persistence/Redis	unstable	-	-	-	channel eval idleTimeout maxConnections message params send
+effect/persistence/UserDirectories	unstable	-	-	-	cache config data state
+effect/process	unstable	-	-	-	-
+effect/process/ChildProcess	unstable	-	-	-	args cwd detached encoding env from killSignal left options pipeTo prefix right shell stderr stdin stdout stream to windowsHide
+effect/process/ChildProcessSpawner	unstable	-	-	-	all exitCode kill pid stderr stdin stdout unref
+effect/process/CommandLine	unstable	-	-	-	display join
+effect/protobuf	experimental	-	-	-	-
+effect/protobuf/ProtobufDescriptor	experimental	-	-	-	dependencies end extensions features file files getExtension getFile input key kind label location message method name number open options output parent path service span start syntax type value values visibility
+effect/protobuf/ProtobufDescriptorProto	experimental	-	-	-	end features file label location method name number options path service span start syntax type value visibility
+effect/protobuf/ProtobufMessage	experimental	-	-	-	decode encode getExtension
+effect/protobuf/ProtobufReader	experimental	-	-	-	bool bytes double float int32 int64 offset skip string tag uint32 uint64
+effect/protobuf/ProtobufWriter	experimental	-	-	-	bool bytes double finish float fork int32 int64 join raw string tag uint32 uint64
+effect/reactivity	unstable	-	-	-	-
+effect/reactivity/AsyncResult	unstable	-	-	-	all cause error fail flatMap initial map match success timestamp value waiting
+effect/reactivity/Atom	unstable	-	-	-	context equals family fn get initialValue isWritable keepAlive label map modify once pull read readable refresh result self serializable set some stream subscribe transform update writable write
+effect/reactivity/AtomHttpApi	unstable	-	-	-	query
+effect/reactivity/AtomRef	unstable	-	-	-	key map push remove set subscribe toArray update value
+effect/reactivity/AtomRegistry	unstable	-	-	-	children dispose get has listeners modify refresh reset set subscribe update value
+effect/reactivity/AtomRpc	unstable	-	-	-	query
+effect/reactivity/Hydration	unstable	-	-	-	key value
+effect/reactivity/Reactivity	unstable	-	-	-	query stream
+effect/rpc	unstable	-	-	-	-
+effect/rpc/OpenRpc	unstable	-	-	-	code data description encoding info message name params required result summary tags title url value variables version
+effect/rpc/Rpc	unstable	-	-	-	context error fork id key prefix success tag value wrap
+effect/rpc/RpcClient	unstable	-	-	-	-
+effect/rpc/RpcClientError	unstable	-	-	-	message
+effect/rpc/RpcGroup	unstable	-	-	-	add merge of prefix requests
+effect/rpc/RpcMessage	unstable	-	-	-	clientId error exit headers id payload requestId tag values
+effect/rpc/RpcMiddleware	unstable	-	-	-	error id
+effect/rpc/RpcSchema	unstable	-	-	-	error success
+effect/rpc/RpcSerialization	unstable	-	-	-	decode encode json maxBufferSize message
+effect/rpc/RpcServer	unstable	-	-	-	clientId disconnect message reason request write
+effect/rpc/RpcTest	unstable	-	-	-	-
+effect/rpc/RpcWorker	unstable	-	-	-	-
+effect/rpc/Utils	unstable	-	-	-	-
+effect/schema	unstable	-	-	-	-
+effect/schema/Model	unstable	-	-	-	-
+effect/schema/SchemaAOTCompiler	unstable	-	-	-	compile
+effect/schema/SchemaAOTCompiler/Build	unstable	-	-	-	modules
+effect/schema/SchemaCompiler	unstable	-	-	-	decode is set
+effect/schema/SchemaCompiler/runtime	unstable	-	-	-	-
+effect/schema/SchemaJITCompiler	unstable	-	-	-	enable
+effect/schema/SchemaJITCompiler/enable	unstable	-	-	-	-
+effect/schema/VariantSchema	unstable	-	-	-	extend
+effect/socket	unstable	-	-	-	-
+effect/socket/DatagramSocket	experimental	-	-	-	address capacity close connected host message onError payload port pull send strategy write writer
+effect/socket/Socket	unstable	WebSocket cloudflare:sockets	-	-	addEventListener ca cert close code data headers is isSocket key message passphrase pull readable readyState reason rejectUnauthorized removeEventListener requestCert send servername toString type upgrade writable write writer
+effect/socket/SocketServer	unstable	-	-	-	message
+effect/sql	unstable	-	-	-	-
+effect/sql/Migrator	unstable	-	-	-	createdAt id name table
+effect/sql/MigratorFileSystem	unstable	-	-	-	-
+effect/sql/SqlClient	unstable	-	-	-	safe
+effect/sql/SqlConnection	unstable	-	-	-	-
+effect/sql/SqlError	unstable	-	-	-	cause message
+effect/sql/SqlModel	unstable	-	-	-	-
+effect/sql/SqlResolver	unstable	-	-	-	ordered payload request void
+effect/sql/SqlSchema	unstable	-	-	-	void
+effect/sql/SqlStream	unstable	-	-	-	-
+effect/sql/Statement	unstable	-	-	-	compile fragment identifier join kind params raw stream update value values
+effect/testing	unstable	test test/reporters	-	-	-
+effect/testing/TestClock	stable	-	-	-	setTime
+effect/testing/TestConsole	unstable	-	-	-	-
+effect/testing/TestSchema	unstable	-	assert	-	decoding encoding fail options
+effect/testing/TestTerminal	unstable	-	-	-	output
+effect/ui	experimental	-	-	-	-
+effect/ui/Command	experimental	-	-	-	args as effect error group map match mode name stream success
+effect/ui/Component	experimental	-	-	-	args child children commands define elements emit events fragment get head id init items key local message model name part query reset restore result run send server set shared sharedKey update view viewTransition
+effect/ui/Feature	experimental	-	-	-	component context events
+effect/ui/Head	experimental	-	-	-	children entries merge onConflict onError path reduce text title
+effect/ui/MessageLog	experimental	-	-	-	args cause commands component cursor empty enabled encode entries events index instance key memory message model name page path query reason record result session shared silent socket source status update viewTransition
+effect/ui/Mount	experimental	-	-	-	args map name run
+effect/ui/Query	experimental	-	-	-	args changes entry error get items name query reset set subscribe success value
+effect/ui/QueryPersistence	experimental	-	-	-	-
+effect/ui/Renderer	experimental	-	-	-	cause commit component connect createElement elements events firstChild head host insertBefore inspect instance key listen lookup message model name node nodes options path ref remove send session state viewTransition visible
+effect/ui/Route	experimental	-	-	-	base params parse path print redirect redirected resolve search to
+effect/ui/Router	experimental	-	-	-	action back block changes component container forward from go hash history index listen load location memory onSettled page push replace restore retry scroll settled title url
+effect/ui/RouterStack	experimental	-	-	-	entries exit id index load screen url
+effect/ui/Subscription	experimental	-	-	-	emit enter fail key name stream
+effect/ui/UiAtom	experimental	-	-	-	family refresh set share
+effect/ui/UiHttpApi	experimental	-	-	-	endpoint group
+effect/ui/UiRpc	experimental	-	-	-	group message tag wrap
+effect/ui/UiSchema	experimental	-	-	-	-
+effect/ui/UiStruct	experimental	-	-	-	-
+effect/ui/Validation	experimental	-	-	-	blur empty init message mode passes required rules submit touched validate value values
+effect/ui/View	experimental	-	-	-	children component content depth fallback forward head id key merge name nodes on path pipe preventDefault ref tag tags text title tokens view
+effect/ui/Virtualizer	experimental	-	-	-	after before count events first gap init items last model plan request restore total update waiting window
+effect/ui/html	experimental	-	-	-	-
+effect/ui/html/BrowserHost	experimental	-	-	-	attributes document fallback head instance key model path pause query register resume session skipped
+effect/ui/html/BrowserRouter	experimental	-	-	-	base focus restore scroll window
+effect/ui/html/Canvas	experimental	-	-	-	event height opacity rotate scale translate view width
+effect/ui/html/Html	experimental	-	-	-	alt behavior block blur bottom button checked children click code component ctrl data disabled draggable drop dropEffect effectAllowed end entries events files focus height id inline inputType key left meta name newState oldState on open pointerId pointerType popover preventScroll properties ref repeat right role scroll selected selectionEnd selectionStart shift start style tag tags text toggle top value width x y
+effect/ui/html/HtmlCommand	experimental	-	-	-	blur focus measure opened requestSubmit scrollIntoView select showPicker
+effect/ui/html/HtmlFiles	experimental	-	-	-	accept capture download files multiple opened readAsText
+effect/ui/html/HtmlHead	experimental	-	-	-	as attributes body code content dir empty head href hreflang identity json key lang link links marker media merge meta name property reduce rel sizes style title tokens type value
+effect/ui/html/HtmlHydrate	experimental	-	-	-	-
+effect/ui/html/HtmlImages	experimental	-	-	-	crossOrigin load referrerPolicy sizes src
+effect/ui/html/HtmlKeyboard	experimental	-	-	-	alt ctrl key keys message meta repeat shift
+effect/ui/html/HtmlMount	experimental	-	-	-	-
+effect/ui/html/HtmlScheduler	experimental	-	-	-	budget
+effect/ui/html/HtmlServer	experimental	-	-	-	document head model nonce state
+effect/ui/html/HtmlServerHttp	experimental	-	-	-	-
+effect/ui/html/HtmlServerVite	experimental	-	fs/promises path stream stream/promises url	-	config entry load name origin
+effect/ui/html/HtmlSubscription	experimental	-	-	-	blur capture click detail focus height listen matches now resize scroll timeout width
+effect/ui/html/Markdown	experimental	-	-	-	alt attributes blocks cells checked content items language level meta name title url value view
+effect/ui/html/MarkdownParser	experimental	-	-	-	document line message
+effect/ui/html/MarkdownVite	experimental	-	path	-	code files map name transform
+effect/ui/html/testing	experimental	-	-	-	-
+effect/ui/html/testing/BrowserCase	experimental	-	-	-	-
+effect/ui/html/testing/HtmlLocator	experimental	-	-	-	checked click hidden label level name placeholder role submit type value
+effect/ui/html/testing/HtmlPlay	experimental	-	-	-	blur click drop expect focus submit type
+effect/ui/html/testing/HtmlScene	experimental	-	-	-	blur click drop expect focus frame start submit type visibility
+effect/ui/html/testing/Ssr	experimental	-	-	-	commands container document head log message model root state
+effect/ui/html/testing/TestAnimationFrames	experimental	-	-	-	-
+effect/ui/html/testing/TestFiles	experimental	-	-	-	pending
+effect/ui/html/testing/TestGlobalEvents	experimental	-	-	-	document window
+effect/ui/html/testing/TestHtmlHost	experimental	-	-	-	activeElement
+effect/ui/html/testing/TestImages	experimental	-	-	-	fail load
+effect/ui/html/testing/TestMediaQueries	experimental	-	-	-	set
+effect/ui/kit	experimental	-	-	-	checked contains count delay disabled from id list method name open orientation position pressed readOnly reason required root to type value
+effect/ui/kit/Accordion	experimental	-	-	-	-
+effect/ui/kit/AlertDialog	experimental	-	-	-	-
+effect/ui/kit/Autocomplete	experimental	-	-	-	-
+effect/ui/kit/Avatar	experimental	-	-	-	-
+effect/ui/kit/Button	experimental	-	-	-	disabled type
+effect/ui/kit/Calendar	experimental	-	-	-	-
+effect/ui/kit/Checkbox	experimental	-	-	-	-
+effect/ui/kit/CheckboxGroup	experimental	-	-	-	-
+effect/ui/kit/Collapsible	experimental	-	-	-	-
+effect/ui/kit/Combobox	experimental	-	-	-	-
+effect/ui/kit/ContextMenu	experimental	-	-	-	-
+effect/ui/kit/DateField	experimental	-	-	-	-
+effect/ui/kit/DatePicker	experimental	-	-	-	-
+effect/ui/kit/Dialog	experimental	-	-	-	method open
+effect/ui/kit/DirectionProvider	experimental	-	-	-	-
+effect/ui/kit/Dismissal	experimental	-	-	-	-
+effect/ui/kit/Drawer	experimental	-	-	-	-
+effect/ui/kit/Field	experimental	-	-	-	-
+effect/ui/kit/Fieldset	experimental	-	-	-	-
+effect/ui/kit/FileDrop	experimental	-	-	-	-
+effect/ui/kit/Form	experimental	-	-	-	-
+effect/ui/kit/Input	experimental	-	-	-	disabled value
+effect/ui/kit/ListNavigation	experimental	-	-	-	last loop orientation step target
+effect/ui/kit/Menu	experimental	-	-	-	contains delay disabled method open reason
+effect/ui/kit/Menubar	experimental	-	-	-	-
+effect/ui/kit/Meter	experimental	-	-	-	-
+effect/ui/kit/NavigationLinks	experimental	-	-	-	-
+effect/ui/kit/NavigationMenu	experimental	-	-	-	-
+effect/ui/kit/NumberField	experimental	-	-	-	-
+effect/ui/kit/OTPField	experimental	-	-	-	-
+effect/ui/kit/Popover	experimental	-	-	-	delay disabled open pressed
+effect/ui/kit/Positioning	experimental	-	-	-	align height options transformOrigin width x y
+effect/ui/kit/PreviewCard	experimental	-	-	-	delay open
+effect/ui/kit/Progress	experimental	-	-	-	-
+effect/ui/kit/RadioGroup	experimental	-	-	-	-
+effect/ui/kit/RangeCalendar	experimental	-	-	-	-
+effect/ui/kit/ScrollArea	experimental	-	-	-	-
+effect/ui/kit/Select	experimental	-	-	-	-
+effect/ui/kit/Separator	experimental	-	-	-	orientation
+effect/ui/kit/Slider	experimental	-	-	-	-
+effect/ui/kit/Sortable	experimental	-	-	-	handle item list
+effect/ui/kit/SortableGroup	experimental	-	-	-	count from id list position to
+effect/ui/kit/SortableList	experimental	-	-	-	count from id position to
+effect/ui/kit/Swipe	experimental	-	-	-	-
+effect/ui/kit/Switch	experimental	-	-	-	checked disabled name readOnly required root value
+effect/ui/kit/Tabs	experimental	-	-	-	-
+effect/ui/kit/TimeField	experimental	-	-	-	-
+effect/ui/kit/Toast	experimental	-	-	-	-
+effect/ui/kit/Toaster	experimental	-	-	-	-
+effect/ui/kit/Toggle	experimental	-	-	-	disabled pressed
+effect/ui/kit/ToggleGroup	experimental	-	-	-	-
+effect/ui/kit/Toolbar	experimental	-	-	-	-
+effect/ui/kit/Tooltip	experimental	-	-	-	-
+effect/ui/kit/Typeahead	experimental	-	-	-	disabled index initial label reset state step
+effect/ui/kit/VirtualGrid	experimental	-	-	-	-
+effect/ui/kit/VirtualKeyboard	experimental	-	-	-	scale state step watch
+effect/ui/kit/VirtualList	experimental	-	-	-	-
+effect/ui/testing	experimental	-	-	-	-
+effect/ui/testing/Case	experimental	-	-	-	component model name
+effect/ui/testing/Locator	experimental	-	-	-	all children className description elements get query tag testId text
+effect/ui/testing/Play	experimental	-	-	-	bubbles click component expect find module root send start step
+effect/ui/testing/Scene	experimental	-	-	-	all children click defaultPrevented expect fallback get query root start view
+effect/ui/testing/Steps	experimental	-	-	-	args check child component end fail key loaded message name path pending query resolve shared status viewTransition
+effect/ui/testing/Story	experimental	-	-	-	after before check closed commands depth error events head message model path results send start states success transition
+effect/ui/testing/TestHost	experimental	-	-	-	all budget busy cause children container emit entry expectFailure frames get head host instance log message model name parent path pending query register report send session status tag text visibility
+effect/ui/testing/TestQuery	experimental	-	-	-	cursor entry fetch message page query view
+effect/workers	unstable	-	-	-	Worker
+effect/workers/SharedMemory	unstable	SharedArrayBuffer	-	-	-
+effect/workers/Transferable	unstable	-	-	-	addAll
+effect/workers/Worker	unstable	SharedWorker Worker worker_threads	-	-	Worker run send
+effect/workers/WorkerError	unstable	-	-	-	message
+effect/workers/WorkerRunner	unstable	postMessage	-	-	run send
+effect/workflow	unstable	-	-	-	-
+effect/workflow/Activity	unstable	-	-	-	name retry
+effect/workflow/DurableClock	unstable	-	-	-	duration name
+effect/workflow/DurableDeferred	unstable	-	-	-	done encode fail name token
+effect/workflow/DurableQueue	unstable	-	-	-	name process worker
+effect/workflow/Workflow	unstable	-	-	-	error exit resume scope success suspend
+effect/workflow/WorkflowEngine	unstable	-	-	-	initial register resume
+effect/workflow/WorkflowProxy	unstable	-	-	-	-
+effect/workflow/WorkflowProxyServer	unstable	-	-	-	-

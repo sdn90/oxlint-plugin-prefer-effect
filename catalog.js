@@ -2,57 +2,24 @@ const groups = {
   core: {
     "prefer-clock": {
       globals: {
-        "effect/Clock#currentTimeMillis": ["Date.now"],
-        "effect/DateTime": ["Date", "Date.parse", "Date.UTC", "Intl.DateTimeFormat"],
+        "effect/DateTime": ["Date.parse", "Date.UTC", "Intl.DateTimeFormat"],
       },
     },
     "prefer-schedule": {
       globals: {
-        "effect/Effect#sleep": ["setTimeout"],
-        "effect/Schedule#spaced": ["setInterval"],
         "effect/Fiber#interrupt": ["clearTimeout", "clearInterval"],
         "effect/Effect#yieldNow": ["queueMicrotask"],
       },
     },
     "prefer-effect-promises": {
       globals: {
-        "effect/Effect#callback": ["Promise"],
         "effect/Deferred#make": ["Promise.withResolvers"],
-        "effect/Effect#all": ["Promise.all", "Promise.allSettled"],
-        "effect/Effect#raceAllFirst": ["Promise.race"],
-        "effect/Effect#raceAll": ["Promise.any"],
         "effect/Effect#succeed": ["Promise.resolve"],
         "effect/Effect#fail": ["Promise.reject"],
         "effect/Effect#tryPromise": ["Promise.try"],
       },
     },
-    "prefer-logging": {
-      globals: {
-        "effect/Effect#log": ["console.log"],
-        "effect/Effect#logDebug": ["console.debug"],
-        "effect/Effect#logInfo": ["console.info"],
-        "effect/Effect#logWarning": ["console.warn"],
-        "effect/Effect#logError": ["console.error"],
-        "effect/Console": [
-          "console.assert",
-          "console.clear",
-          "console.count",
-          "console.countReset",
-          "console.dir",
-          "console.dirxml",
-          "console.group",
-          "console.groupEnd",
-          "console.groupCollapsed",
-          "console.table",
-          "console.time",
-          "console.timeEnd",
-          "console.timeLog",
-          "console.trace",
-        ],
-      },
-    },
     "prefer-config": { globals: { "effect/Config": ["import.meta.env"] } },
-    "prefer-random": { globals: { "effect/Random#next": ["Math.random"] } },
     "prefer-number": {
       globals: {
         "effect/Number#max": ["Math.max"],
@@ -62,19 +29,19 @@ const groups = {
         "effect/Schema#NumberFromString": ["Number.parseInt", "parseInt"],
       },
     },
+    "prefer-effect-schema": {
+      operations: {
+        "effect/Schema#decodeUnknownSync": ["zod#parse"],
+        "effect/Schema#decodeUnknownResult": ["zod#safeParse"],
+      },
+    },
     "prefer-schema": {
       globals: {
-        "effect/Schema#fromJsonString": ["JSON.parse", "JSON.stringify"],
         "effect/Schema#StringFromUriComponent": ["encodeURIComponent", "decodeURIComponent"],
       },
     },
     "prefer-record": {
       globals: {
-        "effect/Record#keys": ["Object.keys"],
-        "effect/Record#values": ["Object.values"],
-        "effect/Record#toEntries": ["Object.entries"],
-        "effect/Record#fromEntries": ["Object.fromEntries"],
-        "effect/Record#has": ["Object.hasOwn"],
         "effect/Struct#assign": ["Object.assign"],
         "effect/Array#groupBy": ["Object.groupBy"],
       },
@@ -90,25 +57,9 @@ const groups = {
       globals: {
         "effect/Array#fromIterable": ["Array.from"],
         "effect/Array": ["Array.of"],
-        "effect/Array#isArray": ["Array.isArray"],
       },
       methods: {
-        "effect/Array#map": ["Array.map"],
-        "effect/Array#filter": ["Array.filter"],
-        "effect/Array#flatMap": ["Array.flatMap"],
-        "effect/Array#forEach": ["Array.forEach"],
-        "effect/Array#every": ["Array.every"],
-        "effect/Array#some": ["Array.some"],
-        "effect/Array#reduce": ["Array.reduce"],
-        "effect/Array#reduceRight": ["Array.reduceRight"],
-        "effect/Array#join": ["Array.join"],
-        "effect/Array#findLast": ["Array.findLast"],
-        "effect/Array#findLastIndex": ["Array.findLastIndex"],
-        "effect/Array#findFirst": ["Array.find"],
-        "effect/Array#findFirstIndex": ["Array.findIndex"],
         "effect/Array#contains": ["Array.includes"],
-        "effect/Array#reverse": ["Array.toReversed"],
-        "effect/Array#sort": ["Array.toSorted"],
         "effect/Array#flatten": ["Array.flat"],
         "effect/Array#appendAll": ["Array.concat"],
         "effect/Array#get": ["Array.at"],
@@ -118,38 +69,8 @@ const groups = {
     "prefer-string": {
       globals: { "effect/RegExp#escape": ["RegExp.escape"] },
       methods: {
-        "effect/String#at": ["String.at"],
-        "effect/String#charAt": ["String.charAt"],
-        "effect/String#charCodeAt": ["String.charCodeAt"],
-        "effect/String#codePointAt": ["String.codePointAt"],
-        "effect/String#concat": ["String.concat"],
-        "effect/String#endsWith": ["String.endsWith"],
-        "effect/String#includes": ["String.includes"],
-        "effect/String#indexOf": ["String.indexOf"],
         "effect/String#isWellFormed": ["String.isWellFormed"],
-        "effect/String#lastIndexOf": ["String.lastIndexOf"],
-        "effect/String#localeCompare": ["String.localeCompare"],
-        "effect/String#match": ["String.match"],
-        "effect/String#matchAll": ["String.matchAll"],
-        "effect/String#normalize": ["String.normalize"],
-        "effect/String#padEnd": ["String.padEnd"],
-        "effect/String#padStart": ["String.padStart"],
-        "effect/String#repeat": ["String.repeat"],
-        "effect/String#replace": ["String.replace"],
-        "effect/String#replaceAll": ["String.replaceAll"],
-        "effect/String#search": ["String.search"],
-        "effect/String#slice": ["String.slice"],
-        "effect/String#split": ["String.split"],
-        "effect/String#startsWith": ["String.startsWith"],
-        "effect/String#substring": ["String.substring"],
-        "effect/String#toLocaleLowerCase": ["String.toLocaleLowerCase"],
-        "effect/String#toLocaleUpperCase": ["String.toLocaleUpperCase"],
-        "effect/String#toLowerCase": ["String.toLowerCase"],
-        "effect/String#toUpperCase": ["String.toUpperCase"],
         "effect/String#toWellFormed": ["String.toWellFormed"],
-        "effect/String#trim": ["String.trim"],
-        "effect/String#trimEnd": ["String.trimEnd"],
-        "effect/String#trimStart": ["String.trimStart"],
       },
     },
     "prefer-errors": {
@@ -158,7 +79,38 @@ const groups = {
         "effect/Predicate#isError": ["Error.isError"],
       },
     },
+    "prefer-ip-address": {
+      modules: {
+        "effect/net/NetAddress#ipFromString": ["ipaddr.js#parse", "ip-cidr#isValidAddress"],
+        "effect/net/IpInterface#fromString": [
+          "ipaddr.js#parseCIDR",
+          "ip-cidr#isValidCIDR",
+          "cidr-tools#parseCidr",
+        ],
+      },
+    },
+    "prefer-config-codecs": {
+      modules: {
+        "effect/encoding/Json5#parse": ["json5#parse"],
+        "effect/encoding/Yaml#parse": ["yaml#parse"],
+        "effect/encoding/Yaml#stringify": ["yaml#stringify"],
+      },
+    },
+    "prefer-semver": {
+      modules: {
+        "effect/SemVer#parse": ["semver#parse"],
+        "effect/SemVerRange#matches": ["semver#satisfies"],
+        "effect/SemVerRange#minSatisfying": ["semver#minSatisfying"],
+        "effect/SemVerRange#maxSatisfying": ["semver#maxSatisfying"],
+      },
+    },
     "prefer-jose": { modules: { "effect/jose": ["jose"] } },
+    "prefer-sql-clients": {
+      modules: {
+        "@effect/sql-libsql/LibsqlClient#make": ["@libsql/client#createClient"],
+        "@effect/sql-pglite/PgliteClient#make": ["@electric-sql/pglite#PGlite"],
+      },
+    },
     "prefer-sql-pg": { modules: { "@effect/sql-pg": ["pg"] } },
     "restrict-promise-boundaries": {
       adapters: {
@@ -177,15 +129,13 @@ const groups = {
     "prefer-timeout": { globals: { "effect/Effect#timeout": ["AbortSignal.timeout"] } },
     "prefer-encoding": {
       globals: {
-        "effect/encoding/Base64#encode": ["btoa"],
-        "effect/encoding/Base64#decode": ["atob"],
         "effect/Schema#Uint8ArrayFromBase64": ["Uint8Array.fromBase64"],
         "effect/Schema#Uint8ArrayFromHex": ["Uint8Array.fromHex"],
       },
     },
     "prefer-crypto": {
       globals: {
-        "effect/crypto/SecureRandom": ["crypto.randomUUID", "crypto.getRandomValues"],
+        "effect/crypto/SecureRandom": ["crypto.getRandomValues"],
         "effect/crypto/Digest": ["crypto.subtle.digest"],
         "effect/crypto/Signature": ["crypto.subtle.sign", "crypto.subtle.verify"],
         "effect/crypto/Cipher": ["crypto.subtle.encrypt", "crypto.subtle.decrypt"],
@@ -197,7 +147,6 @@ const groups = {
     },
     "prefer-http-client": {
       globals: {
-        "effect/http/HttpClient": ["fetch"],
         "effect/http/HttpClientRequest": ["Request"],
       },
     },
@@ -238,6 +187,16 @@ const groups = {
     "prefer-shared-memory": { globals: { "effect/workers/SharedMemory": ["SharedArrayBuffer"] } },
   },
   node: {
+    "prefer-node-database": {
+      modules: {
+        "@effect/sql-mysql2/MysqlClient#make": ["mysql2#createPool"],
+        "@effect/sql-sqlite-node/SqliteClient#make": ["node:sqlite#DatabaseSync"],
+        "@effect/platform-node/NodeRedis#layer": ["redis#createClient"],
+      },
+    },
+    "prefer-clickhouse": {
+      modules: { "@effect/sql-clickhouse/ClickhouseClient": ["@clickhouse/client#createClient"] },
+    },
     "prefer-node-process": {
       globals: {
         "effect/Clock#monotonicTimeNanos": ["process.hrtime", "process.hrtime.bigint"],
@@ -257,40 +216,63 @@ const groups = {
         "effect/Fiber#interrupt": ["clearImmediate"],
         "effect/Effect#yieldNow": ["setImmediate"],
       },
-      modules: { "effect/Effect#sleep": ["timers", "timers/promises"] },
     },
     "prefer-node-config": {
       globals: {
-        "effect/Config": ["process.env"],
         "effect/ConfigProvider": ["process.loadEnvFile"],
       },
       modules: {
-        "effect/Config": ["process#env"],
         "effect/ConfigProvider": ["process#loadEnvFile"],
       },
     },
     "prefer-bytes": { globals: { "effect/Bytes#concat": ["Buffer.concat"] } },
-    "prefer-file-system": { modules: { "effect/FileSystem": ["fs", "fs/promises"] } },
-    "prefer-path": { modules: { "effect/Path": ["path", "path/posix", "path/win32"] } },
-    "prefer-node-crypto": { modules: { "effect/crypto": ["crypto"] } },
-    "prefer-node-clock": { modules: { "effect/Clock": ["perf_hooks"] } },
-    "prefer-node-console": { modules: { "effect/Console": ["console"] } },
-    "prefer-child-process": { modules: { "effect/process/ChildProcess": ["child_process"] } },
-    "prefer-dns": { modules: { "effect/net/Dns": ["dns", "dns/promises"] } },
+    "prefer-node-clock": {
+      modules: { "effect/Clock#monotonicTimeNanos": ["perf_hooks#performance.now"] },
+    },
+    "prefer-node-address": {
+      modules: {
+        "effect/net/NetAddress#ipFromString": ["net#isIP"],
+        "effect/net/NetAddress#ipv4FromString": ["net#isIPv4"],
+        "effect/net/NetAddress#ipv6FromString": ["net#isIPv6"],
+      },
+    },
+    "prefer-dns": {
+      modules: {
+        "effect/net/Dns#Dns": [
+          "lookup",
+          "resolve",
+          "resolve4",
+          "resolve6",
+          "resolveCaa",
+          "resolveCname",
+          "resolveMx",
+          "resolveNaptr",
+          "resolveNs",
+          "resolvePtr",
+          "resolveSoa",
+          "resolveSrv",
+          "resolveTlsa",
+          "resolveTxt",
+          "reverse",
+        ].flatMap((member) => ["dns#" + member, "dns/promises#" + member]),
+      },
+    },
     "prefer-node-socket": {
       modules: {
-        "effect/socket/Socket": ["net", "tls"],
-        "effect/socket/DatagramSocket": ["dgram"],
+        "@effect/platform-node/NodeSocket#makeNet": ["net#connect", "net#createConnection"],
+        "@effect/platform-node/NodeSocket#makeTls": ["tls#connect"],
+        "@effect/platform-node/NodeSocketServer#make": ["net#createServer"],
+        "@effect/platform-node/NodeSocketServer#makeTls": ["tls#createServer"],
+        "@effect/platform-node/NodeDatagramSocket#make": ["dgram#createSocket"],
       },
     },
     "prefer-node-workers": { modules: { "effect/workers/Worker": ["worker_threads"] } },
-    "prefer-node-http": { modules: { "effect/http": ["http", "https", "http2"] } },
     "prefer-node-terminal": {
       modules: { "effect/Terminal": ["readline", "readline/promises", "tty"] },
     },
     "prefer-node-streams": {
       modules: {
-        "effect/Stream": ["stream", "stream/promises", "stream/web", "stream/consumers"],
+        "effect/Stream": ["stream/consumers"],
         "effect/Stream#decodeText": ["string_decoder"],
       },
     },
@@ -349,7 +331,13 @@ const groups = {
       },
     },
   },
+  testing: {
+    "prefer-vitest": { modules: { "@effect/vitest#it": ["vitest#it"] } },
+  },
   cloudflare: {
+    "prefer-cloudflare-tracer": {
+      modules: { "@effect/platform-cloudflare/CloudflareTracer": ["cloudflare:workers#tracing"] },
+    },
     "restrict-worker-bindings": {
       modules: {
         "effect/Config": ["cloudflare:workers#env"],
@@ -360,13 +348,14 @@ const groups = {
   },
 };
 
+export const operations = new Map();
 export const globals = new Map();
 export const methods = new Map();
 export const modules = new Map();
 export const adapters = new Map();
 export const owner = new Map();
 export const presets = {};
-const tables = { globals, methods, modules, adapters };
+const tables = { operations, globals, methods, modules, adapters };
 for (const [platform, rules] of Object.entries(groups)) {
   const preset = {};
   for (const [rule, kinds] of Object.entries(rules)) {

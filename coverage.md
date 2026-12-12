@@ -1,262 +1,216 @@
 # API coverage
 
-@effect/platform-browser@4.2.1, @effect/platform-bun@4.2.1, @effect/platform-node@4.2.1, @effect/sql-pg@4.2.1, @effect/vitest@4.2.1, effect@4.2.1
+@effect/ai-amazon-bedrock@4.2.1, @effect/ai-anthropic@4.2.1, @effect/ai-cloudflare@4.2.1, @effect/ai-openai@4.2.1, @effect/ai-openai-compat@4.2.1, @effect/ai-openrouter@4.2.1, @effect/ai-typesafe@4.2.1, @effect/atom-react@4.2.1, @effect/atom-solid@4.2.1, @effect/atom-vue@4.2.1, @effect/chat-discord@4.2.1, @effect/chat-slack@4.2.1, @effect/chat-teams@4.2.1, @effect/chat-telegram@4.2.1, @effect/chat-whatsapp@4.2.1, @effect/docgen@4.2.1, @effect/doctest@4.2.1, @effect/graphql-generator@4.2.1, @effect/openapi-generator@4.2.1, @effect/opentelemetry@4.2.1, @effect/platform-browser@4.2.1, @effect/platform-bun@4.2.1, @effect/platform-cloudflare@4.2.1, @effect/platform-deno@4.2.1, @effect/platform-node@4.2.1, @effect/platform-node-shared@4.2.1, @effect/sql-clickhouse@4.2.1, @effect/sql-d1@4.2.1, @effect/sql-libsql@4.2.1, @effect/sql-mssql@4.2.1, @effect/sql-mysql2@4.2.1, @effect/sql-pg@4.2.1, @effect/sql-pglite@4.2.1, @effect/sql-sqlite-bun@4.2.1, @effect/sql-sqlite-do@4.2.1, @effect/sql-sqlite-node@4.2.1, @effect/sql-sqlite-react-native@4.2.1, @effect/sql-sqlite-wasm@4.2.1, @effect/ui-devtools@4.2.1, @effect/ui-native@4.2.1, @effect/ui-opentui@4.2.1, @effect/vitest@4.2.1, effect@4.2.1
 
-675 entry points, 11919 exported names across entry points, including types and re-exports. See [inventory.tsv](inventory.tsv) and the 7201 directly declared public class and interface members in [members.txt](members.txt).
+941 entry points, 20700 exported names across entry points, including types and re-exports. See [inventory.tsv](inventory.tsv) and the 9060 directly declared public class and interface members in [members.txt](members.txt).
+
+[Module audit](audit.tsv) lists direct runtime imports, enforced mappings and name overlaps for every entry point. See [review decisions](audit.md) for compatibility limits.
 
 [Review candidates](review.tsv) share names with Effect exports. Name matches alone do not establish equivalent behavior.
 
-Node modules without a whole-module restriction include assert, assert/strict, async_hooks, buffer, cluster, constants, diagnostics_channel, domain, inspector, inspector/promises, module, node:ffi, node:sea, node:sqlite, os, process, punycode, repl, sys, trace_events, util, util/types, v8, vm, wasi, zlib. Some have individual member restrictions.
+Node modules without a whole-module restriction include assert, assert/strict, async_hooks, buffer, child_process, cluster, console, constants, crypto, dgram, diagnostics_channel, dns, dns/promises, domain, fs, fs/promises, http, http2, https, inspector, inspector/promises, module, net, node:ffi, node:sea, node:sqlite, os, path, path/posix, path/win32, perf_hooks, process, punycode, repl, stream, stream/promises, stream/web, sys, timers, timers/promises, tls, trace_events, util, util/types, v8, vm, wasi, zlib. Some have individual member restrictions.
 
-## 248 native and package mappings
+## 200 native and package mappings
 
-| Preset | Rule | Restricted | Effect alternative |
-|---|---|---|---|
-| web | effect/prefer-timeout | AbortSignal.timeout | effect/Effect#timeout |
-| core | effect/prefer-array | Array.at | effect/Array#get |
-| core | effect/prefer-array | Array.concat | effect/Array#appendAll |
-| core | effect/prefer-array | Array.every | effect/Array#every |
-| core | effect/prefer-array | Array.filter | effect/Array#filter |
-| core | effect/prefer-array | Array.find | effect/Array#findFirst |
-| core | effect/prefer-array | Array.findIndex | effect/Array#findFirstIndex |
-| core | effect/prefer-array | Array.findLast | effect/Array#findLast |
-| core | effect/prefer-array | Array.findLastIndex | effect/Array#findLastIndex |
-| core | effect/prefer-array | Array.flat | effect/Array#flatten |
-| core | effect/prefer-array | Array.flatMap | effect/Array#flatMap |
-| core | effect/prefer-array | Array.forEach | effect/Array#forEach |
-| core | effect/prefer-array | Array.from | effect/Array#fromIterable |
-| core | effect/prefer-array | Array.includes | effect/Array#contains |
-| core | effect/prefer-array | Array.isArray | effect/Array#isArray |
-| core | effect/prefer-array | Array.join | effect/Array#join |
-| core | effect/prefer-array | Array.map | effect/Array#map |
-| core | effect/prefer-array | Array.of | effect/Array |
-| core | effect/prefer-array | Array.reduce | effect/Array#reduce |
-| core | effect/prefer-array | Array.reduceRight | effect/Array#reduceRight |
-| core | effect/prefer-array | Array.some | effect/Array#some |
-| core | effect/prefer-array | Array.toReversed | effect/Array#reverse |
-| core | effect/prefer-array | Array.toSorted | effect/Array#sort |
-| core | effect/prefer-array | Array.with | effect/Array#replace |
-| node | effect/prefer-bytes | Buffer.concat | effect/Bytes#concat |
-| core | effect/prefer-clock | Date | effect/DateTime |
-| core | effect/prefer-clock | Date.UTC | effect/DateTime |
-| core | effect/prefer-clock | Date.now | effect/Clock#currentTimeMillis |
-| core | effect/prefer-clock | Date.parse | effect/DateTime |
-| core | effect/prefer-errors | Error.isError | effect/Predicate#isError |
-| web | effect/prefer-events | EventSource | effect/encoding/Sse |
-| web | effect/prefer-headers | Headers | effect/http/Headers |
-| core | effect/prefer-clock | Intl.DateTimeFormat | effect/DateTime |
-| core | effect/prefer-schema | JSON.parse | effect/Schema#fromJsonString |
-| core | effect/prefer-schema | JSON.stringify | effect/Schema#fromJsonString |
-| core | effect/prefer-collections | Map | effect/MutableHashMap |
-| core | effect/prefer-collections | Map.groupBy | effect/Array#groupBy |
-| core | effect/prefer-number | Math.max | effect/Number#max |
-| core | effect/prefer-number | Math.min | effect/Number#min |
-| core | effect/prefer-random | Math.random | effect/Random#next |
-| core | effect/prefer-number | Math.sign | effect/Number#sign |
-| core | effect/prefer-number | Number.parseFloat | effect/Number#parse |
-| core | effect/prefer-number | Number.parseInt | effect/Schema#NumberFromString |
-| core | effect/prefer-record | Object.assign | effect/Struct#assign |
-| core | effect/prefer-record | Object.entries | effect/Record#toEntries |
-| core | effect/prefer-record | Object.fromEntries | effect/Record#fromEntries |
-| core | effect/prefer-record | Object.groupBy | effect/Array#groupBy |
-| core | effect/prefer-record | Object.hasOwn | effect/Record#has |
-| core | effect/prefer-record | Object.keys | effect/Record#keys |
-| core | effect/prefer-record | Object.values | effect/Record#values |
-| core | effect/prefer-effect-promises | Promise | effect/Effect#callback |
-| core | effect/prefer-effect-promises | Promise.all | effect/Effect#all |
-| core | effect/prefer-effect-promises | Promise.allSettled | effect/Effect#all |
-| core | effect/prefer-effect-promises | Promise.any | effect/Effect#raceAll |
-| core | effect/prefer-effect-promises | Promise.race | effect/Effect#raceAllFirst |
-| core | effect/prefer-effect-promises | Promise.reject | effect/Effect#fail |
-| core | effect/prefer-effect-promises | Promise.resolve | effect/Effect#succeed |
-| core | effect/prefer-effect-promises | Promise.try | effect/Effect#tryPromise |
-| core | effect/prefer-effect-promises | Promise.withResolvers | effect/Deferred#make |
-| web | effect/prefer-streams | ReadableStream | effect/Stream |
-| web | effect/prefer-streams | ReadableStream.from | effect/Stream |
-| core | effect/prefer-string | RegExp.escape | effect/RegExp#escape |
-| web | effect/prefer-http-client | Request | effect/http/HttpClientRequest |
-| web | effect/prefer-http-response | Response | effect/http/HttpServerResponse |
-| web | effect/prefer-http-response | Response.error | effect/http/HttpServerResponse |
-| web | effect/prefer-http-response | Response.json | effect/http/HttpServerResponse |
-| web | effect/prefer-http-response | Response.redirect | effect/http/HttpServerResponse |
-| core | effect/prefer-collections | Set | effect/HashSet |
-| web | effect/prefer-shared-memory | SharedArrayBuffer | effect/workers/SharedMemory |
-| browser | effect/prefer-browser-workers | SharedWorker | effect/workers/Worker |
-| core | effect/prefer-string | String.at | effect/String#at |
-| core | effect/prefer-string | String.charAt | effect/String#charAt |
-| core | effect/prefer-string | String.charCodeAt | effect/String#charCodeAt |
-| core | effect/prefer-string | String.codePointAt | effect/String#codePointAt |
-| core | effect/prefer-string | String.concat | effect/String#concat |
-| core | effect/prefer-string | String.endsWith | effect/String#endsWith |
-| core | effect/prefer-string | String.includes | effect/String#includes |
-| core | effect/prefer-string | String.indexOf | effect/String#indexOf |
-| core | effect/prefer-string | String.isWellFormed | effect/String#isWellFormed |
-| core | effect/prefer-string | String.lastIndexOf | effect/String#lastIndexOf |
-| core | effect/prefer-string | String.localeCompare | effect/String#localeCompare |
-| core | effect/prefer-string | String.match | effect/String#match |
-| core | effect/prefer-string | String.matchAll | effect/String#matchAll |
-| core | effect/prefer-string | String.normalize | effect/String#normalize |
-| core | effect/prefer-string | String.padEnd | effect/String#padEnd |
-| core | effect/prefer-string | String.padStart | effect/String#padStart |
-| core | effect/prefer-string | String.repeat | effect/String#repeat |
-| core | effect/prefer-string | String.replace | effect/String#replace |
-| core | effect/prefer-string | String.replaceAll | effect/String#replaceAll |
-| core | effect/prefer-string | String.search | effect/String#search |
-| core | effect/prefer-string | String.slice | effect/String#slice |
-| core | effect/prefer-string | String.split | effect/String#split |
-| core | effect/prefer-string | String.startsWith | effect/String#startsWith |
-| core | effect/prefer-string | String.substring | effect/String#substring |
-| core | effect/prefer-string | String.toLocaleLowerCase | effect/String#toLocaleLowerCase |
-| core | effect/prefer-string | String.toLocaleUpperCase | effect/String#toLocaleUpperCase |
-| core | effect/prefer-string | String.toLowerCase | effect/String#toLowerCase |
-| core | effect/prefer-string | String.toUpperCase | effect/String#toUpperCase |
-| core | effect/prefer-string | String.toWellFormed | effect/String#toWellFormed |
-| core | effect/prefer-string | String.trim | effect/String#trim |
-| core | effect/prefer-string | String.trimEnd | effect/String#trimEnd |
-| core | effect/prefer-string | String.trimStart | effect/String#trimStart |
-| web | effect/prefer-streams | TextDecoderStream | effect/Stream#decodeText |
-| web | effect/prefer-streams | TextEncoderStream | effect/Stream#encodeText |
-| web | effect/prefer-streams | TransformStream | effect/Channel |
-| web | effect/prefer-url | URL | effect/http/Url |
-| web | effect/prefer-url | URL.canParse | effect/http/Url |
-| web | effect/prefer-url | URL.parse | effect/http/Url |
-| web | effect/prefer-url | URLSearchParams | effect/http/UrlParams |
-| web | effect/prefer-encoding | Uint8Array.fromBase64 | effect/Schema#Uint8ArrayFromBase64 |
-| web | effect/prefer-encoding | Uint8Array.fromHex | effect/Schema#Uint8ArrayFromHex |
-| web | effect/prefer-socket | WebSocket | effect/socket/Socket#makeWebSocket |
-| browser | effect/prefer-browser-workers | Worker | effect/workers/Worker |
-| web | effect/prefer-streams | WritableStream | effect/Sink |
-| browser | effect/prefer-browser-http | XMLHttpRequest | effect/http/HttpClient |
-| web | effect/prefer-events | addEventListener | effect/Stream#fromEventListener |
-| web | effect/prefer-encoding | atob | effect/encoding/Base64#decode |
-| web | effect/prefer-encoding | btoa | effect/encoding/Base64#encode |
-| node | effect/prefer-child-process | child_process | effect/process/ChildProcess |
-| node | effect/prefer-node-timers | clearImmediate | effect/Fiber#interrupt |
-| core | effect/prefer-schedule | clearInterval | effect/Fiber#interrupt |
-| core | effect/prefer-schedule | clearTimeout | effect/Fiber#interrupt |
-| cloudflare | effect/restrict-worker-sockets | cloudflare:sockets | effect/socket/Socket |
-| cloudflare | effect/restrict-worker-bindings | cloudflare:workers#env | effect/Config |
-| cloudflare | effect/restrict-worker-bindings | cloudflare:workers#exports | effect/Context |
-| node | effect/prefer-node-console | console | effect/Console |
-| core | effect/prefer-logging | console.assert | effect/Console |
-| core | effect/prefer-logging | console.clear | effect/Console |
-| core | effect/prefer-logging | console.count | effect/Console |
-| core | effect/prefer-logging | console.countReset | effect/Console |
-| core | effect/prefer-logging | console.debug | effect/Effect#logDebug |
-| core | effect/prefer-logging | console.dir | effect/Console |
-| core | effect/prefer-logging | console.dirxml | effect/Console |
-| core | effect/prefer-logging | console.error | effect/Effect#logError |
-| core | effect/prefer-logging | console.group | effect/Console |
-| core | effect/prefer-logging | console.groupCollapsed | effect/Console |
-| core | effect/prefer-logging | console.groupEnd | effect/Console |
-| core | effect/prefer-logging | console.info | effect/Effect#logInfo |
-| core | effect/prefer-logging | console.log | effect/Effect#log |
-| core | effect/prefer-logging | console.table | effect/Console |
-| core | effect/prefer-logging | console.time | effect/Console |
-| core | effect/prefer-logging | console.timeEnd | effect/Console |
-| core | effect/prefer-logging | console.timeLog | effect/Console |
-| core | effect/prefer-logging | console.trace | effect/Console |
-| core | effect/prefer-logging | console.warn | effect/Effect#logWarning |
-| node | effect/prefer-node-crypto | crypto | effect/crypto |
-| web | effect/prefer-crypto | crypto.getRandomValues | effect/crypto/SecureRandom |
-| web | effect/prefer-crypto | crypto.randomUUID | effect/crypto/SecureRandom |
-| web | effect/prefer-crypto | crypto.subtle | effect/crypto |
-| web | effect/prefer-crypto | crypto.subtle.decrypt | effect/crypto/Cipher |
-| web | effect/prefer-crypto | crypto.subtle.deriveBits | effect/crypto/Kdf |
-| web | effect/prefer-crypto | crypto.subtle.deriveKey | effect/crypto/Kdf |
-| web | effect/prefer-crypto | crypto.subtle.digest | effect/crypto/Digest |
-| web | effect/prefer-crypto | crypto.subtle.encrypt | effect/crypto/Cipher |
-| web | effect/prefer-crypto | crypto.subtle.exportKey | effect/crypto/KeyFormat |
-| web | effect/prefer-crypto | crypto.subtle.generateKey | effect/crypto |
-| web | effect/prefer-crypto | crypto.subtle.importKey | effect/crypto/KeyFormat |
-| web | effect/prefer-crypto | crypto.subtle.sign | effect/crypto/Signature |
-| web | effect/prefer-crypto | crypto.subtle.unwrapKey | effect/crypto/KeyWrap |
-| web | effect/prefer-crypto | crypto.subtle.verify | effect/crypto/Signature |
-| web | effect/prefer-crypto | crypto.subtle.wrapKey | effect/crypto/KeyWrap |
-| core | effect/prefer-schema | decodeURIComponent | effect/Schema#StringFromUriComponent |
-| node | effect/prefer-node-socket | dgram | effect/socket/DatagramSocket |
-| node | effect/prefer-dns | dns | effect/net/Dns |
-| node | effect/prefer-dns | dns/promises | effect/net/Dns |
-| browser | effect/prefer-dom | document.addEventListener | @effect/platform-browser/BrowserStream#fromEventListenerDocument |
-| browser | effect/prefer-dom | document.cookie | effect/http/Cookies |
-| browser | effect/prefer-dom | document.removeEventListener | @effect/platform-browser/BrowserStream#fromEventListenerDocument |
-| core | effect/prefer-schema | encodeURIComponent | effect/Schema#StringFromUriComponent |
-| node | effect/prefer-node-events | events | effect/PubSub |
-| web | effect/prefer-http-client | fetch | effect/http/HttpClient |
-| node | effect/prefer-file-system | fs | effect/FileSystem |
-| node | effect/prefer-file-system | fs/promises | effect/FileSystem |
-| node | effect/prefer-node-http | http | effect/http |
-| node | effect/prefer-node-http | http2 | effect/http |
-| node | effect/prefer-node-http | https | effect/http |
-| core | effect/prefer-config | import.meta.env | effect/Config |
-| browser | effect/prefer-storage | indexedDB | @effect/platform-browser/IndexedDb |
-| core | effect/prefer-jose | jose | effect/jose |
-| browser | effect/prefer-storage | localStorage | effect/persistence/KeyValueStore#layerStorage |
-| browser | effect/prefer-browser-services | navigator.clipboard | @effect/platform-browser/Clipboard |
-| browser | effect/prefer-browser-services | navigator.geolocation | @effect/platform-browser/Geolocation |
-| browser | effect/prefer-browser-services | navigator.permissions | @effect/platform-browser/Permissions |
-| node | effect/prefer-node-socket | net | effect/socket/Socket |
-| core | effect/prefer-number | parseFloat | effect/Number#parse |
-| core | effect/prefer-number | parseInt | effect/Schema#NumberFromString |
-| node | effect/prefer-path | path | effect/Path |
-| node | effect/prefer-path | path/posix | effect/Path |
-| node | effect/prefer-path | path/win32 | effect/Path |
-| node | effect/prefer-node-clock | perf_hooks | effect/Clock |
-| web | effect/prefer-performance-clock | performance.now | effect/Clock#monotonicTimeNanos |
-| core | effect/prefer-sql-pg | pg | @effect/sql-pg |
-| browser | effect/prefer-browser-workers | postMessage | effect/workers/WorkerRunner |
-| node | effect/prefer-node-process | process#cwd | effect/Path |
-| node | effect/prefer-node-config | process#env | effect/Config |
-| node | effect/prefer-node-process | process#hrtime | effect/Clock |
-| node | effect/prefer-node-config | process#loadEnvFile | effect/ConfigProvider |
-| node | effect/prefer-node-process | process#nextTick | effect/Effect#yieldNow |
-| node | effect/prefer-node-process | process#stderr | effect/Stdio |
-| node | effect/prefer-node-process | process#stdin | effect/Stdio |
-| node | effect/prefer-node-process | process#stdout | effect/Stdio |
-| node | effect/prefer-node-process | process.cwd | effect/Path |
-| node | effect/prefer-node-config | process.env | effect/Config |
-| node | effect/prefer-node-process | process.hrtime | effect/Clock#monotonicTimeNanos |
-| node | effect/prefer-node-process | process.hrtime.bigint | effect/Clock#monotonicTimeNanos |
-| node | effect/prefer-node-config | process.loadEnvFile | effect/ConfigProvider |
-| node | effect/prefer-node-process | process.nextTick | effect/Effect#yieldNow |
-| node | effect/prefer-node-process | process.stderr | effect/Stdio |
-| node | effect/prefer-node-process | process.stdin | effect/Stdio |
-| node | effect/prefer-node-process | process.stdout | effect/Stdio |
-| browser | effect/prefer-terminal | prompt | effect/Terminal |
-| node | effect/prefer-node-url | querystring | effect/http/UrlParams |
-| core | effect/prefer-schedule | queueMicrotask | effect/Effect#yieldNow |
-| node | effect/prefer-node-terminal | readline | effect/Terminal |
-| node | effect/prefer-node-terminal | readline/promises | effect/Terminal |
-| web | effect/prefer-events | removeEventListener | effect/Stream#fromEventListener |
-| web | effect/prefer-error-reporting | reportError | effect/Effect#logError |
-| browser | effect/prefer-storage | sessionStorage | effect/persistence/KeyValueStore#layerStorage |
-| node | effect/prefer-node-timers | setImmediate | effect/Effect#yieldNow |
-| core | effect/prefer-schedule | setInterval | effect/Schedule#spaced |
-| core | effect/prefer-schedule | setTimeout | effect/Effect#sleep |
-| node | effect/prefer-node-streams | stream | effect/Stream |
-| node | effect/prefer-node-streams | stream/consumers | effect/Stream |
-| node | effect/prefer-node-streams | stream/promises | effect/Stream |
-| node | effect/prefer-node-streams | stream/web | effect/Stream |
-| node | effect/prefer-node-streams | string_decoder | effect/Stream#decodeText |
-| node | effect/prefer-testing | test | effect/testing |
-| node | effect/prefer-testing | test/reporters | effect/testing |
-| core | effect/prefer-errors | throw new Error | effect/Effect#fail |
-| node | effect/prefer-node-timers | timers | effect/Effect#sleep |
-| node | effect/prefer-node-timers | timers/promises | effect/Effect#sleep |
-| node | effect/prefer-node-socket | tls | effect/socket/Socket |
-| node | effect/prefer-node-terminal | tty | effect/Terminal |
-| node | effect/prefer-node-url | url | effect/http/Url |
-| node | effect/prefer-node-util | util#callbackify | effect/Effect#runCallback |
-| node | effect/prefer-node-util | util#debuglog | effect/Logger |
-| node | effect/prefer-node-util | util#inspect | effect/Inspectable |
-| node | effect/prefer-node-util | util#isDeepStrictEqual | effect/Equal#equals |
-| node | effect/prefer-node-util | util#parseArgs | effect/cli |
-| node | effect/prefer-node-util | util#parseEnv | effect/ConfigProvider |
-| node | effect/prefer-node-util | util#promisify | effect/Effect#callback |
-| node | effect/prefer-node-util | util/types#isDate | effect/Predicate#isDate |
-| node | effect/prefer-node-util | util/types#isMap | effect/Predicate#isMap |
-| node | effect/prefer-node-util | util/types#isPromise | effect/Predicate#isPromise |
-| node | effect/prefer-node-util | util/types#isRegExp | effect/Predicate#isRegExp |
-| node | effect/prefer-node-util | util/types#isSet | effect/Predicate#isSet |
-| node | effect/prefer-node-util | util/types#isUint8Array | effect/Predicate#isUint8Array |
-| node | effect/prefer-node-workers | worker_threads | effect/workers/Worker |
+| Preset | Rule | Restricted | Effect alternative | Stability |
+|---|---|---|---|---|
+| node | effect/prefer-clickhouse | @clickhouse/client#createClient | @effect/sql-clickhouse/ClickhouseClient | unstable |
+| core | effect/prefer-sql-clients | @electric-sql/pglite#PGlite | @effect/sql-pglite/PgliteClient#make | unstable |
+| core | effect/prefer-sql-clients | @libsql/client#createClient | @effect/sql-libsql/LibsqlClient#make | unstable |
+| web | effect/prefer-timeout | AbortSignal.timeout | effect/Effect#timeout | stable |
+| core | effect/prefer-array | Array.at | effect/Array#get | stable |
+| core | effect/prefer-array | Array.concat | effect/Array#appendAll | stable |
+| core | effect/prefer-array | Array.flat | effect/Array#flatten | stable |
+| core | effect/prefer-array | Array.from | effect/Array#fromIterable | stable |
+| core | effect/prefer-array | Array.includes | effect/Array#contains | stable |
+| core | effect/prefer-array | Array.of | effect/Array | stable |
+| core | effect/prefer-array | Array.with | effect/Array#replace | stable |
+| node | effect/prefer-bytes | Buffer.concat | effect/Bytes#concat | unstable |
+| core | effect/prefer-clock | Date.UTC | effect/DateTime | stable |
+| core | effect/prefer-clock | Date.parse | effect/DateTime | stable |
+| core | effect/prefer-errors | Error.isError | effect/Predicate#isError | stable |
+| web | effect/prefer-events | EventSource | effect/encoding/Sse | unstable |
+| web | effect/prefer-headers | Headers | effect/http/Headers | unstable |
+| core | effect/prefer-clock | Intl.DateTimeFormat | effect/DateTime | stable |
+| core | effect/prefer-collections | Map | effect/MutableHashMap | stable |
+| core | effect/prefer-collections | Map.groupBy | effect/Array#groupBy | stable |
+| core | effect/prefer-number | Math.max | effect/Number#max | stable |
+| core | effect/prefer-number | Math.min | effect/Number#min | stable |
+| core | effect/prefer-number | Math.sign | effect/Number#sign | stable |
+| core | effect/prefer-number | Number.parseFloat | effect/Number#parse | stable |
+| core | effect/prefer-number | Number.parseInt | effect/Schema#NumberFromString | stable |
+| core | effect/prefer-record | Object.assign | effect/Struct#assign | stable |
+| core | effect/prefer-record | Object.groupBy | effect/Array#groupBy | stable |
+| core | effect/prefer-effect-promises | Promise.reject | effect/Effect#fail | stable |
+| core | effect/prefer-effect-promises | Promise.resolve | effect/Effect#succeed | stable |
+| core | effect/prefer-effect-promises | Promise.try | effect/Effect#tryPromise | stable |
+| core | effect/prefer-effect-promises | Promise.withResolvers | effect/Deferred#make | stable |
+| web | effect/prefer-streams | ReadableStream | effect/Stream | stable |
+| web | effect/prefer-streams | ReadableStream.from | effect/Stream | stable |
+| core | effect/prefer-string | RegExp.escape | effect/RegExp#escape | stable |
+| web | effect/prefer-http-client | Request | effect/http/HttpClientRequest | unstable |
+| web | effect/prefer-http-response | Response | effect/http/HttpServerResponse | unstable |
+| web | effect/prefer-http-response | Response.error | effect/http/HttpServerResponse | unstable |
+| web | effect/prefer-http-response | Response.json | effect/http/HttpServerResponse | unstable |
+| web | effect/prefer-http-response | Response.redirect | effect/http/HttpServerResponse | unstable |
+| core | effect/prefer-collections | Set | effect/HashSet | stable |
+| web | effect/prefer-shared-memory | SharedArrayBuffer | effect/workers/SharedMemory | unstable |
+| browser | effect/prefer-browser-workers | SharedWorker | effect/workers/Worker | unstable |
+| core | effect/prefer-string | String.isWellFormed | effect/String#isWellFormed | unstable |
+| core | effect/prefer-string | String.toWellFormed | effect/String#toWellFormed | unstable |
+| web | effect/prefer-streams | TextDecoderStream | effect/Stream#decodeText | stable |
+| web | effect/prefer-streams | TextEncoderStream | effect/Stream#encodeText | stable |
+| web | effect/prefer-streams | TransformStream | effect/Channel | stable |
+| web | effect/prefer-url | URL | effect/http/Url | unstable |
+| web | effect/prefer-url | URL.canParse | effect/http/Url | unstable |
+| web | effect/prefer-url | URL.parse | effect/http/Url | unstable |
+| web | effect/prefer-url | URLSearchParams | effect/http/UrlParams | unstable |
+| web | effect/prefer-encoding | Uint8Array.fromBase64 | effect/Schema#Uint8ArrayFromBase64 | stable |
+| web | effect/prefer-encoding | Uint8Array.fromHex | effect/Schema#Uint8ArrayFromHex | stable |
+| web | effect/prefer-socket | WebSocket | effect/socket/Socket#makeWebSocket | unstable |
+| browser | effect/prefer-browser-workers | Worker | effect/workers/Worker | unstable |
+| web | effect/prefer-streams | WritableStream | effect/Sink | stable |
+| browser | effect/prefer-browser-http | XMLHttpRequest | effect/http/HttpClient | unstable |
+| web | effect/prefer-events | addEventListener | effect/Stream#fromEventListener | stable |
+| core | effect/prefer-ip-address | cidr-tools#parseCidr | effect/net/IpInterface#fromString | unstable |
+| node | effect/prefer-node-timers | clearImmediate | effect/Fiber#interrupt | stable |
+| core | effect/prefer-schedule | clearInterval | effect/Fiber#interrupt | stable |
+| core | effect/prefer-schedule | clearTimeout | effect/Fiber#interrupt | stable |
+| cloudflare | effect/restrict-worker-sockets | cloudflare:sockets | effect/socket/Socket | unstable |
+| cloudflare | effect/restrict-worker-bindings | cloudflare:workers#env | effect/Config | stable |
+| cloudflare | effect/restrict-worker-bindings | cloudflare:workers#exports | effect/Context | stable |
+| cloudflare | effect/prefer-cloudflare-tracer | cloudflare:workers#tracing | @effect/platform-cloudflare/CloudflareTracer | experimental |
+| web | effect/prefer-crypto | crypto.getRandomValues | effect/crypto/SecureRandom | unstable |
+| web | effect/prefer-crypto | crypto.subtle | effect/crypto | unstable |
+| web | effect/prefer-crypto | crypto.subtle.decrypt | effect/crypto/Cipher | unstable |
+| web | effect/prefer-crypto | crypto.subtle.deriveBits | effect/crypto/Kdf | unstable |
+| web | effect/prefer-crypto | crypto.subtle.deriveKey | effect/crypto/Kdf | unstable |
+| web | effect/prefer-crypto | crypto.subtle.digest | effect/crypto/Digest | unstable |
+| web | effect/prefer-crypto | crypto.subtle.encrypt | effect/crypto/Cipher | unstable |
+| web | effect/prefer-crypto | crypto.subtle.exportKey | effect/crypto/KeyFormat | unstable |
+| web | effect/prefer-crypto | crypto.subtle.generateKey | effect/crypto | unstable |
+| web | effect/prefer-crypto | crypto.subtle.importKey | effect/crypto/KeyFormat | unstable |
+| web | effect/prefer-crypto | crypto.subtle.sign | effect/crypto/Signature | unstable |
+| web | effect/prefer-crypto | crypto.subtle.unwrapKey | effect/crypto/KeyWrap | unstable |
+| web | effect/prefer-crypto | crypto.subtle.verify | effect/crypto/Signature | unstable |
+| web | effect/prefer-crypto | crypto.subtle.wrapKey | effect/crypto/KeyWrap | unstable |
+| core | effect/prefer-schema | decodeURIComponent | effect/Schema#StringFromUriComponent | stable |
+| node | effect/prefer-node-socket | dgram#createSocket | @effect/platform-node/NodeDatagramSocket#make | experimental |
+| node | effect/prefer-dns | dns#lookup | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolve | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolve4 | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolve6 | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolveCaa | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolveCname | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolveMx | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolveNaptr | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolveNs | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolvePtr | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolveSoa | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolveSrv | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolveTlsa | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#resolveTxt | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns#reverse | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#lookup | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolve | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolve4 | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolve6 | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolveCaa | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolveCname | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolveMx | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolveNaptr | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolveNs | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolvePtr | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolveSoa | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolveSrv | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolveTlsa | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#resolveTxt | effect/net/Dns#Dns | experimental |
+| node | effect/prefer-dns | dns/promises#reverse | effect/net/Dns#Dns | experimental |
+| browser | effect/prefer-dom | document.addEventListener | @effect/platform-browser/BrowserStream#fromEventListenerDocument | unstable |
+| browser | effect/prefer-dom | document.cookie | effect/http/Cookies | unstable |
+| browser | effect/prefer-dom | document.removeEventListener | @effect/platform-browser/BrowserStream#fromEventListenerDocument | unstable |
+| core | effect/prefer-schema | encodeURIComponent | effect/Schema#StringFromUriComponent | stable |
+| node | effect/prefer-node-events | events | effect/PubSub | stable |
+| core | effect/prefer-config | import.meta.env | effect/Config | stable |
+| browser | effect/prefer-storage | indexedDB | @effect/platform-browser/IndexedDb | unstable |
+| core | effect/prefer-ip-address | ip-cidr#isValidAddress | effect/net/NetAddress#ipFromString | unstable |
+| core | effect/prefer-ip-address | ip-cidr#isValidCIDR | effect/net/IpInterface#fromString | unstable |
+| core | effect/prefer-ip-address | ipaddr.js#parse | effect/net/NetAddress#ipFromString | unstable |
+| core | effect/prefer-ip-address | ipaddr.js#parseCIDR | effect/net/IpInterface#fromString | unstable |
+| core | effect/prefer-jose | jose | effect/jose | unstable |
+| core | effect/prefer-config-codecs | json5#parse | effect/encoding/Json5#parse | unstable |
+| browser | effect/prefer-storage | localStorage | effect/persistence/KeyValueStore#layerStorage | unstable |
+| node | effect/prefer-node-database | mysql2#createPool | @effect/sql-mysql2/MysqlClient#make | unstable |
+| browser | effect/prefer-browser-services | navigator.clipboard | @effect/platform-browser/Clipboard | unstable |
+| browser | effect/prefer-browser-services | navigator.geolocation | @effect/platform-browser/Geolocation | unstable |
+| browser | effect/prefer-browser-services | navigator.permissions | @effect/platform-browser/Permissions | unstable |
+| node | effect/prefer-node-socket | net#connect | @effect/platform-node/NodeSocket#makeNet | unstable |
+| node | effect/prefer-node-socket | net#createConnection | @effect/platform-node/NodeSocket#makeNet | unstable |
+| node | effect/prefer-node-socket | net#createServer | @effect/platform-node/NodeSocketServer#make | unstable |
+| node | effect/prefer-node-address | net#isIP | effect/net/NetAddress#ipFromString | unstable |
+| node | effect/prefer-node-address | net#isIPv4 | effect/net/NetAddress#ipv4FromString | unstable |
+| node | effect/prefer-node-address | net#isIPv6 | effect/net/NetAddress#ipv6FromString | unstable |
+| node | effect/prefer-node-database | node:sqlite#DatabaseSync | @effect/sql-sqlite-node/SqliteClient#make | unstable |
+| core | effect/prefer-number | parseFloat | effect/Number#parse | stable |
+| core | effect/prefer-number | parseInt | effect/Schema#NumberFromString | stable |
+| node | effect/prefer-node-clock | perf_hooks#performance.now | effect/Clock#monotonicTimeNanos | stable |
+| web | effect/prefer-performance-clock | performance.now | effect/Clock#monotonicTimeNanos | stable |
+| core | effect/prefer-sql-pg | pg | @effect/sql-pg | unstable |
+| browser | effect/prefer-browser-workers | postMessage | effect/workers/WorkerRunner | unstable |
+| node | effect/prefer-node-process | process#cwd | effect/Path | unstable |
+| node | effect/prefer-node-process | process#hrtime | effect/Clock | stable |
+| node | effect/prefer-node-config | process#loadEnvFile | effect/ConfigProvider | stable |
+| node | effect/prefer-node-process | process#nextTick | effect/Effect#yieldNow | stable |
+| node | effect/prefer-node-process | process#stderr | effect/Stdio | unstable |
+| node | effect/prefer-node-process | process#stdin | effect/Stdio | unstable |
+| node | effect/prefer-node-process | process#stdout | effect/Stdio | unstable |
+| node | effect/prefer-node-process | process.cwd | effect/Path | unstable |
+| node | effect/prefer-node-process | process.hrtime | effect/Clock#monotonicTimeNanos | stable |
+| node | effect/prefer-node-process | process.hrtime.bigint | effect/Clock#monotonicTimeNanos | stable |
+| node | effect/prefer-node-config | process.loadEnvFile | effect/ConfigProvider | stable |
+| node | effect/prefer-node-process | process.nextTick | effect/Effect#yieldNow | stable |
+| node | effect/prefer-node-process | process.stderr | effect/Stdio | unstable |
+| node | effect/prefer-node-process | process.stdin | effect/Stdio | unstable |
+| node | effect/prefer-node-process | process.stdout | effect/Stdio | unstable |
+| browser | effect/prefer-terminal | prompt | effect/Terminal | unstable |
+| node | effect/prefer-node-url | querystring | effect/http/UrlParams | unstable |
+| core | effect/prefer-schedule | queueMicrotask | effect/Effect#yieldNow | stable |
+| node | effect/prefer-node-terminal | readline | effect/Terminal | unstable |
+| node | effect/prefer-node-terminal | readline/promises | effect/Terminal | unstable |
+| node | effect/prefer-node-database | redis#createClient | @effect/platform-node/NodeRedis#layer | unstable |
+| web | effect/prefer-events | removeEventListener | effect/Stream#fromEventListener | stable |
+| web | effect/prefer-error-reporting | reportError | effect/Effect#logError | stable |
+| core | effect/prefer-semver | semver#maxSatisfying | effect/SemVerRange#maxSatisfying | unstable |
+| core | effect/prefer-semver | semver#minSatisfying | effect/SemVerRange#minSatisfying | unstable |
+| core | effect/prefer-semver | semver#parse | effect/SemVer#parse | unstable |
+| core | effect/prefer-semver | semver#satisfies | effect/SemVerRange#matches | unstable |
+| browser | effect/prefer-storage | sessionStorage | effect/persistence/KeyValueStore#layerStorage | unstable |
+| node | effect/prefer-node-timers | setImmediate | effect/Effect#yieldNow | stable |
+| node | effect/prefer-node-streams | stream/consumers | effect/Stream | stable |
+| node | effect/prefer-node-streams | string_decoder | effect/Stream#decodeText | stable |
+| node | effect/prefer-testing | test | effect/testing | unstable |
+| node | effect/prefer-testing | test/reporters | effect/testing | unstable |
+| core | effect/prefer-errors | throw new Error | effect/Effect#fail | stable |
+| node | effect/prefer-node-socket | tls#connect | @effect/platform-node/NodeSocket#makeTls | unstable |
+| node | effect/prefer-node-socket | tls#createServer | @effect/platform-node/NodeSocketServer#makeTls | unstable |
+| node | effect/prefer-node-terminal | tty | effect/Terminal | unstable |
+| node | effect/prefer-node-url | url | effect/http/Url | unstable |
+| node | effect/prefer-node-util | util#callbackify | effect/Effect#runCallback | stable |
+| node | effect/prefer-node-util | util#debuglog | effect/Logger | stable |
+| node | effect/prefer-node-util | util#inspect | effect/Inspectable | stable |
+| node | effect/prefer-node-util | util#isDeepStrictEqual | effect/Equal#equals | stable |
+| node | effect/prefer-node-util | util#parseArgs | effect/cli | unstable |
+| node | effect/prefer-node-util | util#parseEnv | effect/ConfigProvider | stable |
+| node | effect/prefer-node-util | util#promisify | effect/Effect#callback | stable |
+| node | effect/prefer-node-util | util/types#isDate | effect/Predicate#isDate | stable |
+| node | effect/prefer-node-util | util/types#isMap | effect/Predicate#isMap | stable |
+| node | effect/prefer-node-util | util/types#isPromise | effect/Predicate#isPromise | stable |
+| node | effect/prefer-node-util | util/types#isRegExp | effect/Predicate#isRegExp | stable |
+| node | effect/prefer-node-util | util/types#isSet | effect/Predicate#isSet | stable |
+| node | effect/prefer-node-util | util/types#isUint8Array | effect/Predicate#isUint8Array | stable |
+| testing | effect/prefer-vitest | vitest#it | @effect/vitest#it | unstable |
+| node | effect/prefer-node-workers | worker_threads | effect/workers/Worker | unstable |
+| core | effect/prefer-config-codecs | yaml#parse | effect/encoding/Yaml#parse | unstable |
+| core | effect/prefer-config-codecs | yaml#stringify | effect/encoding/Yaml#stringify | unstable |
+| core | effect/prefer-effect-schema | zod#parse | effect/Schema#decodeUnknownSync | stable |
+| core | effect/prefer-effect-schema | zod#safeParse | effect/Schema#decodeUnknownResult | stable |
