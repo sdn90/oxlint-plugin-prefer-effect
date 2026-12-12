@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 
 const dir = mkdtempSync(join(tmpdir(), "prefer-effect-"));
 try {
-  const sources = [];
+  const sources: string[] = [];
   const roots = [
     "node_modules/effect/src",
     "node_modules/@effect/platform-node/src",
@@ -14,7 +14,7 @@ try {
     ...process.argv.slice(2),
   ];
   for (const root of roots) {
-    const files = readdirSync(root, { recursive: true }).filter(
+    const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter(
       (file) => /\.(?:js|ts|tsx)$/u.test(file) && !file.endsWith(".d.ts"),
     );
     assert.ok(files.length, root);
@@ -34,7 +34,7 @@ try {
     config,
     JSON.stringify({
       categories: { correctness: "off" },
-      jsPlugins: [{ name: "effect", specifier: resolve("src/index.js") }],
+      jsPlugins: [{ name: "effect", specifier: resolve("src/index.ts") }],
       rules,
     }),
   );
@@ -43,7 +43,7 @@ try {
     ["-c", config, "--format", "json", "."],
     { cwd: dir, encoding: "utf8", maxBuffer: 8000000 },
   );
-  assert.ok([0, 1].includes(result.status), result.stderr);
+  assert.ok([0, 1].includes(result.status ?? -1), result.stderr);
   const output = JSON.parse(result.stdout);
   assert.equal(output.number_of_files, sources.length);
   for (const d of output.diagnostics)

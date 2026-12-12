@@ -140,15 +140,17 @@ The plugin prefers missing a migration to recommending a wrong one.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm check            # refresh inventory, run tests, lint the plugin
+pnpm check            # refresh inventory, typecheck, run tests and lint
+pnpm test             # run the TypeScript tests directly with Node
+pnpm build            # emit ESM and declarations into dist/
 pnpm check:corpus     # run selected rules over installed Effect sources
 pnpm check:pack       # verify the published file list
 pnpm check:packages   # compare packages with the Effect v4 API reference (network)
 ```
 
-Tests use `node --test` and run real Oxlint against generated configs. CI runs on Node 24 and 26.13.1.
+Node strips types from source, scripts and tests during development. Use erasable TypeScript syntax and explicit `.ts` imports. TSRS checks the project. Tests use `node --test` and run real Oxlint against generated configs. The prepack hook runs `tsc` so consumers load JavaScript and declarations from `dist/`. CI runs on Node 24 and 26.13.1.
 
-Before adding a mapping, check the Effect TSGo diagnostics and exercise the call with its native preset. Leave matching operations to TSGo. Then confirm the behavior in the installed Effect source, add it to `src/catalog.js`, and test a violation and a legitimate use in Oxlint. `pnpm inventory` regenerates `src/targets.js`, `docs/coverage.md` and the inventory files from the installed Effect declarations. Commit the results.
+Before adding a mapping, check the Effect TSGo diagnostics and exercise the call with its native preset. Leave matching operations to TSGo. Then confirm the behavior in the installed Effect source, add it to `src/catalog.ts`, and test a violation and a legitimate use in Oxlint. `pnpm inventory` regenerates `src/targets.ts`, `docs/coverage.md` and the inventory files from the installed Effect declarations. Commit the results.
 
 See the [changelog](CHANGELOG.md) for migration notes.
 

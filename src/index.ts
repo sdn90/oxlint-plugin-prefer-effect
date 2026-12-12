@@ -1,11 +1,21 @@
-import { targets } from "./targets.js";
+import type { CreateRule, ESTree, Reference } from "@oxlint/plugins";
+import { targets } from "./targets.ts";
 import { Buffer } from "node:buffer";
-import { presets } from "./presets.js";
-import { inspectZod } from "./zod.js";
-import { operations, adapters, globals, modules, methods, owner } from "./catalog.js";
+import { presets } from "./presets.ts";
+import { inspectZod } from "./zod.ts";
+import { operations, adapters, globals, modules, methods, owner } from "./catalog.ts";
 
-const property = (node) => (node.computed ? node.property.value : node.property.name);
-const literal = (node) =>
+type Node = ESTree.Node;
+type Report = (node: Node, name: string, target: string | undefined, shape?: string) => void;
+type ModuleNode =
+  | ESTree.ImportDeclaration
+  | ESTree.ExportNamedDeclaration
+  | ESTree.ExportAllDeclaration
+  | ESTree.ImportExpression;
+
+const property = (node: ESTree.MemberExpression) =>
+  node.computed ? literal(node.property) : node.property.name;
+const literal = (node: Node | null | undefined) =>
   node?.type === "Literal" && typeof node.value === "string" ? node.value : undefined;
 const wrappers = new Set([
   "TSAsExpression",
@@ -35,11 +45,12 @@ const constructors = new Set([
   "Intl.DateTimeFormat",
 ]);
 
-const moduleName = (raw) => (raw === "node:sqlite" ? raw : raw?.replace(/^node:/u, ""));
+const moduleName = (raw: string) => (raw === "node:sqlite" ? raw : raw.replace(/^node:/u, ""));
 const memberModules = new Set(
   [...modules.keys()].filter((key) => key.includes("#")).map((key) => key.split("#")[0]),
 );
-function moduleRoot(raw) {
+function moduleRoot(raw: string | undefined) {
+  if (!raw) return;
   const name = moduleName(raw);
   if (name === "process") return "process";
   if (name === "effect/Effect") return "Effect";
@@ -47,16 +58,19 @@ function moduleRoot(raw) {
   if (memberModules.has(name)) return name + "#";
 }
 
-function access(name, key) {
+function access(name: string, key: string) {
   if (hosts.has(name) || name === "effect") return key;
   if (name === "util#" && key === "types") return "util/types#";
   if (name === "dns#" && key === "promises") return "dns/promises#";
   return name + (name.endsWith("#") ? "" : ".") + key;
 }
 
-function moduleSource(node, requires) {
-  while (node && (wrappers.has(node.type) || node.type === "AwaitExpression"))
-    node = node.expression ?? node.argument;
+function moduleSource(node: Node | null, requires: ReadonlySet<Node>) {
+  while (node && (wrappers.has(node.type) || node.type === "AwaitExpression")) {
+    if (node.type === "AwaitExpression") node = node.argument;
+    else if ("expression" in node && typeof node.expression === "object") node = node.expression;
+    else break;
+  }
   if (node?.type === "ImportExpression") return literal(node.source);
   if (
     node?.type === "CallExpression" &&
@@ -67,10 +81,10 @@ function moduleSource(node, requires) {
     return literal(node.arguments[0]);
 }
 
-function binding(ref, requires) {
+function binding(ref: Reference, requires: ReadonlySet<Node>) {
   const def = ref.resolved?.defs[0];
   if (!def) return ref.identifier.name;
-  const source = def.parent?.source?.value;
+  const source = def.parent?.type === "ImportDeclaration" ? def.parent.source.value : undefined;
   const spec = def.node;
   if (spec.type === "ImportNamespaceSpecifier" || spec.type === "ImportDefaultSpecifier") {
     return moduleRoot(source);
@@ -78,13 +92,14 @@ function binding(ref, requires) {
   if (
     spec.type === "VariableDeclarator" &&
     spec.id.type === "Identifier" &&
+    def.parent?.type === "VariableDeclaration" &&
     def.parent.kind === "const"
   ) {
     return moduleRoot(moduleSource(spec.init, requires));
   }
   if (spec.type === "ImportSpecifier") {
-    const name = spec.imported.name ?? spec.imported.value;
-    if (name === "performance" && moduleName(source) === "perf_hooks")
+    const name = spec.imported.type === "Identifier" ? spec.imported.name : spec.imported.value;
+    if (name === "performance" && source && moduleName(source) === "perf_hooks")
       return "perf_hooks#performance";
     if (name === "parse" && source === "json5") return "json5#parse";
     if (name === "promises" && (source === "dns" || source === "node:dns")) return "dns/promises#";
@@ -95,29 +110,31 @@ function binding(ref, requires) {
   return undefined;
 }
 
-function lookup(name) {
+function lookup(name: string) {
   if (name.includes("#")) return modules.get(name);
   if (adapters.has(name)) return adapters.get(name);
   return globals.get(name);
 }
 
-function receiver(node) {
+function receiver(node: Node | null | undefined) {
+  if (!node) return;
   if (node.type === "ArrayExpression") return "Array";
   if (node.type === "TemplateLiteral" || literal(node) !== undefined) return "String";
   if (node.type === "TSStringKeyword") return "String";
   if (node.type === "TSArrayType") return "Array";
 }
 
-function inspectMethod(node, type, report) {
-  if (!type || node.parent.type !== "MemberExpression" || node.parent.object !== node) return;
+function inspectMethod(node: Node, type: string | undefined, report: Report) {
+  if (!type || node.parent?.type !== "MemberExpression" || node.parent.object !== node) return;
   const name = type + "." + property(node.parent);
   if (methods.has(name)) report(node.parent, name, methods.get(name));
 }
 
-function inspect(node, name, report) {
-  let match;
+function inspect(node: Node, name: string, report: Report) {
+  let match: [Node, string, string] | undefined;
   while (name) {
-    const parent = node.parent;
+    const parent: Node | null = node.parent;
+    if (!parent) break;
     if (wrappers.has(parent.type) || parent.type === "AwaitExpression") {
       node = parent;
       continue;
@@ -126,7 +143,8 @@ function inspect(node, name, report) {
     if (
       target &&
       (!constructors.has(name) ||
-        (parent.callee === node && ["NewExpression", "CallExpression"].includes(parent.type)))
+        ((parent.type === "NewExpression" || parent.type === "CallExpression") &&
+          parent.callee === node))
     ) {
       match = [node, name, target];
     }
@@ -137,43 +155,53 @@ function inspect(node, name, report) {
     node = parent;
   }
   if (match) return report(...match);
-  if (node.parent.type !== "VariableDeclarator" || node.parent.id.type !== "ObjectPattern") return;
+  if (node.parent?.type !== "VariableDeclarator" || node.parent.id.type !== "ObjectPattern") return;
   for (const item of node.parent.id.properties) {
     if (item.type !== "Property") continue;
-    const key = item.computed ? literal(item.key) : (item.key.name ?? item.key.value);
+    const key =
+      !item.computed && item.key.type === "Identifier" ? item.key.name : literal(item.key);
     if (!key) continue;
     const path = access(name, key);
     if (lookup(path)) report(item, path, lookup(path));
   }
 }
 
-function checkModule(node, raw, report) {
-  if (!raw || node.importKind === "type" || node.exportKind === "type") return;
+function isTypeOnly(node: Node) {
+  return (
+    ("importKind" in node && node.importKind === "type") ||
+    ("exportKind" in node && node.exportKind === "type")
+  );
+}
+function checkModule(
+  node: ModuleNode | ESTree.CallExpression,
+  raw: string | undefined,
+  report: Report,
+) {
+  if (!raw || isTypeOnly(node)) return;
   const root = moduleRoot(raw);
   if (root && (node.type === "CallExpression" || node.type === "ImportExpression"))
     inspect(node, root, report);
-  const specs = node.specifiers ?? [];
-  if (specs.length && specs.every((s) => s.importKind === "type" || s.exportKind === "type"))
-    return;
+  const specs = "specifiers" in node ? node.specifiers : [];
+  if (specs.length && specs.every(isTypeOnly)) return;
   const name = moduleName(raw);
-  const key = /^(pg|jose)\//u.test(name) ? name.split("/")[0] : name;
+  const key = /^(pg|jose)\//u.test(name) ? name.split("/")[0]! : name;
   if (modules.has(key)) return report(node, key, modules.get(key));
   for (const spec of specs) {
-    if (spec.importKind === "type" || spec.exportKind === "type") continue;
+    if (isTypeOnly(spec)) continue;
     if (spec.type !== "ImportSpecifier" && spec.type !== "ExportSpecifier") continue;
-    const member = spec.imported ?? spec.local;
-    const path = key + "#" + (member?.name ?? member?.value);
+    const member = spec.type === "ImportSpecifier" ? spec.imported : spec.local;
+    const path = key + "#" + (member.type === "Identifier" ? member.name : member.value);
     if (modules.has(path)) report(spec, path, modules.get(path));
   }
 }
 
-function compatibleCall(node, name) {
+function compatibleCall(node: Node, name: string) {
   const call = node.parent;
-  const args = call.type === "CallExpression" && call.callee === node ? call.arguments : [];
+  const args = call?.type === "CallExpression" && call.callee === node ? call.arguments : [];
   const text = literal(args[0]);
   switch (name) {
     case "json5#parse":
-      return args.length === 1 && args[0].type !== "SpreadElement";
+      return args.length === 1 && args[0]?.type !== "SpreadElement";
     case "Uint8Array.fromBase64":
       return (
         args.length === 1 &&
@@ -191,7 +219,7 @@ function compatibleCall(node, name) {
     case "parseInt":
       return (
         (args.length === 1 ||
-          (args.length === 2 && args[1].type === "Literal" && args[1].value === 10)) &&
+          (args.length === 2 && args[1]?.type === "Literal" && args[1].value === 10)) &&
         text !== undefined &&
         /^-?(?:0|[1-9][0-9]*)$/u.test(text) &&
         Number.isSafeInteger(Number(text))
@@ -209,7 +237,7 @@ function compatibleCall(node, name) {
   }
 }
 
-const guidance = {
+const guidance: Record<string, string> = {
   "perf_hooks#performance.now": "Convert nanoseconds to milliseconds and check the time origin.",
   "performance.now": "Convert nanoseconds to milliseconds and check the time origin.",
   "net#isIP": "Check the Result and address family. Scoped IPv6 needs separate handling.",
@@ -225,14 +253,14 @@ const guidance = {
   "semver#parse": "Use strict versions and handle the Result.",
   "semver#satisfies": "Parse the range first and check prerelease behavior.",
 };
-function recommendation(target, name, shape) {
+function recommendation(target: string, name: string, shape?: string) {
   if (adapters.has(name)) return "Keep this adapter at the runtime or external SDK boundary.";
-  const [source, method] = target.split("#");
+  const [source = "", method] = target.split("#");
   const namespace = source
     .split("/")
-    .at(-1)
-    .replace(/-([a-z])/gu, (_, letter) => letter.toUpperCase());
-  const alias = namespace[0].toUpperCase() + namespace.slice(1);
+    .at(-1)!
+    .replace(/-([a-z])/gu, (_, letter: string) => letter.toUpperCase());
+  const alias = namespace.charAt(0).toUpperCase() + namespace.slice(1);
   const statement = `import * as ${alias} from "${source}"`;
   if (shape) {
     const note =
@@ -247,8 +275,8 @@ function recommendation(target, name, shape) {
   }
   return statement + ".";
 }
-const files = new WeakMap();
-function makeRule(rule) {
+const files = new WeakMap<ESTree.Program, Map<string, Report>>();
+function makeRule(rule: string): CreateRule {
   return {
     meta: {
       type: "suggestion",
@@ -261,16 +289,18 @@ function makeRule(rule) {
       ],
     },
     create(context) {
-      const allow = new Set(context.options[0]?.allow);
+      const options = context.options[0];
+      const allow = new Set(
+        options && typeof options === "object" && "allow" in options && Array.isArray(options.allow)
+          ? options.allow
+          : [],
+      );
       const program = context.sourceCode.ast;
-      let reporters = files.get(program);
-      const first = !reporters;
-      if (first) {
-        reporters = new Map();
-        files.set(program, reporters);
-      }
+      const first = !files.has(program);
+      const reporters = files.get(program) ?? new Map<string, Report>();
+      if (first) files.set(program, reporters);
       reporters.set(rule, (node, name, target, shape) => {
-        if (allow.has(name) || !compatibleCall(node, name)) return;
+        if (!target || allow.has(name) || !compatibleCall(node, name)) return;
         const suggestion = target.replace("#", ".");
         const level = targets[target];
         const label = level && level !== "stable" ? " (" + level + ")" : "";
@@ -284,11 +314,11 @@ function makeRule(rule) {
         });
       });
       if (!first) return {};
-      function report(node, name, target, shape) {
-        const emit = reporters.get(owner.get(name)) ?? reporters.get("effect-native");
+      const report: Report = (node, name, target, shape) => {
+        const emit = reporters.get(owner.get(name) ?? "") ?? reporters.get("effect-native");
         emit?.(node, name, target, shape);
-      }
-      const check = (node) => checkModule(node, literal(node.source), report);
+      };
+      const check = (node: ModuleNode) => checkModule(node, literal(node.source), report);
       return {
         ArrayExpression(node) {
           inspectMethod(node, "Array", report);
@@ -322,7 +352,7 @@ function makeRule(rule) {
           if (reporters.has("prefer-effect-schema") || reporters.has("effect-native")) {
             inspectZod(scopes, (node, key, shape) => report(node, key, operations.get(key), shape));
           }
-          const requires = new Set();
+          const requires = new Set<Node>();
           for (const scope of scopes) {
             for (const ref of scope.references) {
               if (ref.identifier.name === "require" && !ref.resolved?.defs.length)
@@ -335,7 +365,7 @@ function makeRule(rule) {
               const root = binding(ref, requires);
               if (!root) {
                 const def = ref.resolved?.defs[0];
-                const type = receiver(def?.name?.typeAnnotation?.typeAnnotation ?? {});
+                const type = receiver(def?.name.typeAnnotation?.typeAnnotation);
                 inspectMethod(ref.identifier, type, report);
                 continue;
               }

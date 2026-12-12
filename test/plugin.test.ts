@@ -4,12 +4,17 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { test } from "node:test";
-import { createPresets, presets as defaults } from "../src/presets.js";
-import { globals, modules, methods } from "../src/catalog.js";
+import { createPresets, presets as defaults } from "../src/presets.ts";
+import { globals, modules, methods } from "../src/catalog.ts";
 
 const presets = createPresets({ stability: "experimental", packages: "all" });
 
-function lint(code, file = "probe.ts", rules = presets.strict, messages = false) {
+function lint(
+  code: string,
+  file = "probe.ts",
+  rules: Record<string, unknown> = presets.strict,
+  messages = false,
+): string[] {
   const dir = mkdtempSync("test/case-");
   try {
     const source = dir + "/" + file;
@@ -17,15 +22,17 @@ function lint(code, file = "probe.ts", rules = presets.strict, messages = false)
     const config = dir + "/oxlint.json";
     writeFileSync(
       config,
-      JSON.stringify({ jsPlugins: [{ name: "effect", specifier: "../../src/index.js" }], rules }),
+      JSON.stringify({ jsPlugins: [{ name: "effect", specifier: "../../src/index.ts" }], rules }),
     );
     const result = spawnSync(
       "node_modules/.bin/oxlint",
       ["-c", config, "--format", "json", source],
       { encoding: "utf8", maxBuffer: 4_000_000 },
     );
-    assert.ok([0, 1].includes(result.status), result.stderr);
-    const diagnostics = JSON.parse(result.stdout).diagnostics;
+    assert.ok([0, 1].includes(result.status ?? -1), result.stderr);
+    const diagnostics: { code: string; severity: string; message: string }[] = JSON.parse(
+      result.stdout,
+    ).diagnostics;
     for (const diagnostic of diagnostics) {
       assert.ok(
         diagnostic.code?.startsWith("effect(") ||
@@ -35,7 +42,7 @@ function lint(code, file = "probe.ts", rules = presets.strict, messages = false)
     }
     return diagnostics
       .filter((d) => d.code?.startsWith("effect("))
-      .map((d) => (messages ? d.message : d.message.split(" is restricted.")[0]))
+      .map((d) => (messages ? d.message : d.message.split(" is restricted.")[0]!))
       .sort();
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -160,7 +167,10 @@ for (const [platform, expected] of Object.entries({
   cloudflare: ["cloudflare:workers#env"],
 }))
   test(platform + " preset isolates its own diagnostics", () =>
-    assert.deepEqual(lint(sample, "target.ts", presets[platform]), expected),
+    assert.deepEqual(
+      lint(sample, "target.ts", presets[platform as keyof typeof presets]),
+      expected,
+    ),
   );
 test("composition and single-rule overrides are independent", () => {
   assert.deepEqual(
@@ -410,9 +420,9 @@ test("binary strings and unknown decoder contracts get no UTF-8 or strict decodi
 });
 
 test("the root plugin exposes the same stable default as the presets entry point", async () => {
-  const { default: plugin, presets: root } = await import("../src/index.js");
+  const { default: plugin, presets: root } = await import("../src/index.ts");
   assert.deepEqual(root, defaults);
-  assert.deepEqual(plugin.configs.strict.rules, defaults.strict);
+  assert.deepEqual(plugin.configs.strict!.rules, defaults.strict);
 });
 
 test("custom JSON behavior and partial or non-decimal numeric parsing stay silent", () => {

@@ -1,4 +1,4 @@
-export const targets = {
+export const targets: Readonly<Record<string, string>> = {
   "@effect/platform-browser/BrowserStream#fromEventListenerDocument": "unstable",
   "@effect/platform-browser/Clipboard": "unstable",
   "@effect/platform-browser/Geolocation": "unstable",

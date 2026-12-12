@@ -1,3 +1,6 @@
+type RuleMappings = Partial<
+  Record<"globals" | "modules" | "methods" | "adapters" | "operations", Record<string, string[]>>
+>;
 const groups = {
   core: {
     "prefer-clock": {
@@ -346,31 +349,42 @@ const groups = {
     },
     "restrict-worker-sockets": { modules: { "effect/socket/Socket": ["cloudflare:sockets"] } },
   },
-};
+} satisfies Record<string, Record<string, RuleMappings>>;
 
-export const operations = new Map();
-export const globals = new Map();
-export const methods = new Map();
-export const modules = new Map();
-export const adapters = new Map();
-export const owner = new Map();
-export const presets = {};
+export const operations = new Map<string, string>();
+export const globals = new Map<string, string>();
+export const methods = new Map<string, string>();
+export const modules = new Map<string, string>();
+export const adapters = new Map<string, string>();
+export const owner = new Map<string, string>();
+type Groups = typeof groups;
+type Platform = keyof Groups;
+type RuleNames = { [P in Platform]: keyof Groups[P] };
+export type Catalog = {
+  [P in Platform | "strict"]: Record<
+    `effect/${RuleNames[P extends Platform ? P : Platform] & string}`,
+    "error"
+  >;
+};
+const platforms: Record<string, Record<string, "error">> = {};
 const tables = { operations, globals, methods, modules, adapters };
 for (const [platform, rules] of Object.entries(groups)) {
-  const preset = {};
+  const preset: Record<string, "error"> = {};
   for (const [rule, kinds] of Object.entries(rules)) {
     preset["effect/" + rule] = "error";
-    for (const [kind, targets] of Object.entries(kinds)) {
+    for (const [kind, targets] of Object.entries<Record<string, string[]>>(kinds)) {
       for (const [target, names] of Object.entries(targets)) {
         for (const name of names) {
           if (owner.has(name)) throw new Error("Duplicate mapping for " + name);
           owner.set(name, rule);
-          tables[kind].set(name, target);
+          tables[kind as keyof typeof tables].set(name, target);
         }
       }
     }
   }
-  presets[platform] = Object.freeze(preset);
+  platforms[platform] = Object.freeze(preset);
 }
-presets.strict = Object.freeze(Object.assign({}, ...Object.values(presets)));
-Object.freeze(presets);
+const strict = Object.fromEntries(
+  Object.values(platforms).flatMap((group) => Object.entries(group)),
+);
+export const presets = Object.freeze({ ...platforms, strict: Object.freeze(strict) }) as Catalog;

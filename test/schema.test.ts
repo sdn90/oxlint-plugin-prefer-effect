@@ -26,7 +26,7 @@ test("recommended schema migration preserves accepted values and rejects invalid
     const old = before.safeParse(value);
     const current = decode(value);
     assert.equal(Result.isSuccess(current), old.success);
-    if (old.success) assert.deepEqual(current.success, old.data);
+    if (old.success && Result.isSuccess(current)) assert.deepEqual(current.success, old.data);
     else assert.throws(() => Schema.decodeUnknownSync(after)(value), Schema.isSchemaError);
   }
 });

@@ -18,16 +18,19 @@
     "url": "git+https://github.com/sdn90/oxlint-plugin-prefer-effect.git"
   },
   "files": [
-    "src",
+    "dist",
     "docs/coverage.md",
     "CHANGELOG.md"
   ],
   "type": "module",
   "exports": {
-    ".": "./src/index.js",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./presets": {
-      "types": "./src/presets.d.ts",
-      "default": "./src/presets.js"
+      "types": "./dist/presets.d.ts",
+      "default": "./dist/presets.js"
     }
   },
   "publishConfig": {
@@ -35,13 +38,19 @@
     "tag": "next"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
-    "inventory": "node scripts/inventory.js",
-    "check": "pnpm inventory && pnpm test && oxlint --deny-warnings src scripts test",
-    "check:packages": "node scripts/packages.js",
-    "check:corpus": "node scripts/check-corpus.js",
-    "check:pack": "node scripts/check-pack.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsrs -p tsconfig.json",
+    "prepack": "pnpm build",
+    "test": "node --test test/*.test.ts",
+    "inventory": "node scripts/inventory.ts",
+    "check": "pnpm inventory && pnpm typecheck && pnpm test && oxlint --deny-warnings src scripts test",
+    "check:packages": "node scripts/packages.ts",
+    "check:corpus": "node scripts/check-corpus.ts",
+    "check:pack": "pnpm build && node scripts/check-pack.ts",
     "prepublishOnly": "pnpm check && pnpm check:corpus && pnpm check:pack"
+  },
+  "dependencies": {
+    "@oxlint/plugins": "1.94.0"
   },
   "devDependencies": {
     "@effect/ai-amazon-bedrock": "4.2.1",
@@ -89,6 +98,7 @@
     "@types/node": "26.6.12",
     "effect": "4.2.1",
     "oxlint": "1.94.0",
+    "tsrs": "7.1.0-beta.tsrs4",
     "typescript": "5.9.3",
     "zod": "4.6.6"
   },
