@@ -10,14 +10,14 @@ const expected = [
   "LICENSE",
   "README.md",
   "CHANGELOG.md",
-  "coverage.md",
-  "index.js",
-  "catalog.js",
-  "presets.js",
-  "presets.d.ts",
-  "policy.js",
-  "targets.js",
-  "zod.js",
+  "docs/coverage.md",
+  "src/index.js",
+  "src/catalog.js",
+  "src/presets.js",
+  "src/presets.d.ts",
+  "src/policy.js",
+  "src/targets.js",
+  "src/zod.js",
 ];
 assert.deepEqual(archive.files.map((file) => file.path).sort(), expected.sort());
 console.log(archive.filename, archive.files.length, "files");

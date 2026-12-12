@@ -18,22 +18,16 @@
     "url": "git+https://github.com/sdn90/oxlint-plugin-prefer-effect.git"
   },
   "files": [
-    "index.js",
-    "catalog.js",
-    "presets.js",
-    "presets.d.ts",
-    "targets.js",
-    "policy.js",
-    "zod.js",
-    "coverage.md",
+    "src",
+    "docs/coverage.md",
     "CHANGELOG.md"
   ],
   "type": "module",
   "exports": {
-    ".": "./index.js",
+    ".": "./src/index.js",
     "./presets": {
-      "types": "./presets.d.ts",
-      "default": "./presets.js"
+      "types": "./src/presets.d.ts",
+      "default": "./src/presets.js"
     }
   },
   "publishConfig": {
@@ -43,7 +37,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "inventory": "node scripts/inventory.js",
-    "check": "pnpm inventory && pnpm test && oxlint --deny-warnings index.js catalog.js presets.js scripts test policy.js zod.js",
+    "check": "pnpm inventory && pnpm test && oxlint --deny-warnings src scripts test",
     "check:packages": "node scripts/packages.js",
     "check:corpus": "node scripts/check-corpus.js",
     "check:pack": "node scripts/check-pack.js",

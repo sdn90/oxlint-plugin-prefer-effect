@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { test } from "node:test";
-import { createPresets, presets as defaults } from "../presets.js";
-import { globals, modules, methods } from "../catalog.js";
+import { createPresets, presets as defaults } from "../src/presets.js";
+import { globals, modules, methods } from "../src/catalog.js";
 
 const presets = createPresets({ stability: "experimental", packages: "all" });
 
@@ -17,7 +17,7 @@ function lint(code, file = "probe.ts", rules = presets.strict, messages = false)
     const config = dir + "/oxlint.json";
     writeFileSync(
       config,
-      JSON.stringify({ jsPlugins: [{ name: "effect", specifier: "../../index.js" }], rules }),
+      JSON.stringify({ jsPlugins: [{ name: "effect", specifier: "../../src/index.js" }], rules }),
     );
     const result = spawnSync(
       "node_modules/.bin/oxlint",
@@ -410,7 +410,7 @@ test("binary strings and unknown decoder contracts get no UTF-8 or strict decodi
 });
 
 test("the root plugin exposes the same stable default as the presets entry point", async () => {
-  const { default: plugin, presets: root } = await import("../index.js");
+  const { default: plugin, presets: root } = await import("../src/index.js");
   assert.deepEqual(root, defaults);
   assert.deepEqual(plugin.configs.strict.rules, defaults.strict);
 });

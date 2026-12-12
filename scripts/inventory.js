@@ -2,7 +2,7 @@ import { audit } from "./audit.js";
 import ts from "typescript";
 import { builtinModules, createRequire } from "node:module";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
-import { operations, globals, modules, methods, presets, owner } from "../catalog.js";
+import { operations, globals, modules, methods, presets, owner } from "../src/catalog.js";
 import pkg from "../package.json" with { type: "json" };
 
 const { resolve } = createRequire(import.meta.url);
@@ -101,9 +101,9 @@ const targets = Object.fromEntries(
     .sort()
     .map((target) => [target, stability.get(target)]),
 );
-writeFileSync("targets.js", "export const targets = " + JSON.stringify(targets, null, 2) + ";\n");
+writeFileSync("src/targets.js", "export const targets = " + JSON.stringify(targets, null, 2) + ";\n");
 writeFileSync(
-  "stability.tsv",
+  "docs/data/stability.tsv",
   "API\tStability\n" +
     [...stability]
       .map((row) => row.join("\t"))
@@ -146,8 +146,8 @@ audit(files, stability, mappings, values, candidates);
 const builtins = builtinModules
   .filter((n) => !n.startsWith("_") && !modules.has(n) && !modules.has(n.replace(/^node:/u, "")))
   .sort();
-writeFileSync("members.txt", [...members].sort().join("\n") + "\n");
-writeFileSync("inventory.tsv", lines.join("\n") + "\n");
+writeFileSync("docs/data/members.txt", [...members].sort().join("\n") + "\n");
+writeFileSync("docs/data/inventory.tsv", lines.join("\n") + "\n");
 const review = [...candidates.keys()]
   .sort()
   .map((key) =>
@@ -156,12 +156,12 @@ const review = [...candidates.keys()]
     ),
   );
 writeFileSync(
-  "review.tsv",
+  "docs/data/review.tsv",
   "Member\tPlatform owners\tPossible Effect matches\n" + review.join("\n") + "\n",
 );
 writeFileSync(
-  "coverage.md",
-  `# API coverage\n\n${versions.join(", ")}\n\n${files.size} entry points, ${names.size - files.size} exported names across entry points, including types and re-exports. See [inventory.tsv](inventory.tsv) and the ${members.size} directly declared public class and interface members in [members.txt](members.txt).\n\n[Module audit](audit.tsv) lists direct runtime imports, enforced mappings and name overlaps for every entry point. See [review decisions](audit.md) for compatibility limits.\n\n[Review candidates](review.tsv) share names with Effect exports. Name matches alone do not establish equivalent behavior.\n\nNode modules without a whole-module restriction include ${builtins.join(", ")}. Some have individual member restrictions.\n\n## ${mappings.length} native and package mappings\n\n| Preset | Rule | Restricted | Effect alternative | Stability |\n|---|---|---|---|---|\n${mappings
+  "docs/coverage.md",
+  `# API coverage\n\n${versions.join(", ")}\n\n${files.size} entry points, ${names.size - files.size} exported names across entry points, including types and re-exports. See [inventory.tsv](data/inventory.tsv) and the ${members.size} directly declared public class and interface members in [members.txt](data/members.txt).\n\n[Module audit](data/audit.tsv) lists direct runtime imports, enforced mappings and name overlaps for every entry point. See [review decisions](audit.md) for compatibility limits.\n\n[Review candidates](data/review.tsv) share names with Effect exports. Name matches alone do not establish equivalent behavior.\n\nNode modules without a whole-module restriction include ${builtins.join(", ")}. Some have individual member restrictions.\n\n## ${mappings.length} native and package mappings\n\n| Preset | Rule | Restricted | Effect alternative | Stability |\n|---|---|---|---|---|\n${mappings
     .map(([native, target]) => {
       const rule = "effect/" + owner.get(native);
       const platform = Object.keys(presets).find((name) => rule in presets[name]);
@@ -193,7 +193,7 @@ console.log(
 );
 
 writeFileSync(
-  "presets.d.ts",
+  "src/presets.d.ts",
   `export interface PresetOptions {
   stability?: "stable" | "unstable" | "experimental";
   packages?: "installed" | "all" | readonly string[];

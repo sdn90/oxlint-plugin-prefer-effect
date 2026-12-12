@@ -35,5 +35,5 @@ export function audit(files, stability, mappings, values, candidates) {
       ].join("\t"),
     );
   }
-  writeFileSync("audit.tsv", lines.join("\n") + "\n");
+  writeFileSync("docs/data/audit.tsv", lines.join("\n") + "\n");
 }

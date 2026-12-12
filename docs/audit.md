@@ -1,6 +1,6 @@
 # Replacement audit
 
-[Module audit](audit.tsv) joins each public entry point to its direct targets in the catalog, its JavaScript imports outside Effect and exact name matches in Node and DOM declarations. [Review candidates](review.tsv) names the corresponding platform owners. Run `pnpm inventory` to regenerate both. The [coverage table](coverage.md) is the source of truth for enforced mappings.
+[Module audit](data/audit.tsv) joins each public entry point to its direct targets in the catalog, its JavaScript imports outside Effect and exact name matches in Node and DOM declarations. [Review candidates](data/review.tsv) names the corresponding platform owners. Run `pnpm inventory` to regenerate both. The [coverage table](coverage.md) is the source of truth for enforced mappings.
 
 A dash means no match by that method. A package can have an equivalent without importing it. Barrels can have no direct imports even when their implementation depends on a driver. A repeated name like `get` or `parse` does not establish compatibility. These checks cover direct imports and declared names. They do not trace runtime dispatch or prove semantic equivalence.
 

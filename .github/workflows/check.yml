@@ -20,5 +20,5 @@ jobs:
       - run: pnpm check:pack
       - run: pnpm check:packages
         if: matrix.node == '26.13.1'
-      - run: git diff --exit-code -- inventory.tsv audit.tsv members.txt presets.d.ts coverage.md review.tsv stability.tsv targets.js
+      - run: git diff --exit-code -- docs src
         if: matrix.node == '26.13.1'

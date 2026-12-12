@@ -34,7 +34,7 @@ try {
     config,
     JSON.stringify({
       categories: { correctness: "off" },
-      jsPlugins: [{ name: "effect", specifier: resolve("index.js") }],
+      jsPlugins: [{ name: "effect", specifier: resolve("src/index.js") }],
       rules,
     }),
   );

@@ -2,11 +2,11 @@
 
 @effect/ai-amazon-bedrock@4.2.1, @effect/ai-anthropic@4.2.1, @effect/ai-cloudflare@4.2.1, @effect/ai-openai@4.2.1, @effect/ai-openai-compat@4.2.1, @effect/ai-openrouter@4.2.1, @effect/ai-typesafe@4.2.1, @effect/atom-react@4.2.1, @effect/atom-solid@4.2.1, @effect/atom-vue@4.2.1, @effect/chat-discord@4.2.1, @effect/chat-slack@4.2.1, @effect/chat-teams@4.2.1, @effect/chat-telegram@4.2.1, @effect/chat-whatsapp@4.2.1, @effect/docgen@4.2.1, @effect/doctest@4.2.1, @effect/graphql-generator@4.2.1, @effect/openapi-generator@4.2.1, @effect/opentelemetry@4.2.1, @effect/platform-browser@4.2.1, @effect/platform-bun@4.2.1, @effect/platform-cloudflare@4.2.1, @effect/platform-deno@4.2.1, @effect/platform-node@4.2.1, @effect/platform-node-shared@4.2.1, @effect/sql-clickhouse@4.2.1, @effect/sql-d1@4.2.1, @effect/sql-libsql@4.2.1, @effect/sql-mssql@4.2.1, @effect/sql-mysql2@4.2.1, @effect/sql-pg@4.2.1, @effect/sql-pglite@4.2.1, @effect/sql-sqlite-bun@4.2.1, @effect/sql-sqlite-do@4.2.1, @effect/sql-sqlite-node@4.2.1, @effect/sql-sqlite-react-native@4.2.1, @effect/sql-sqlite-wasm@4.2.1, @effect/ui-devtools@4.2.1, @effect/ui-native@4.2.1, @effect/ui-opentui@4.2.1, @effect/vitest@4.2.1, effect@4.2.1
 
-941 entry points, 20700 exported names across entry points, including types and re-exports. See [inventory.tsv](inventory.tsv) and the 9060 directly declared public class and interface members in [members.txt](members.txt).
+941 entry points, 20700 exported names across entry points, including types and re-exports. See [inventory.tsv](data/inventory.tsv) and the 9060 directly declared public class and interface members in [members.txt](data/members.txt).
 
-[Module audit](audit.tsv) lists direct runtime imports, enforced mappings and name overlaps for every entry point. See [review decisions](audit.md) for compatibility limits.
+[Module audit](data/audit.tsv) lists direct runtime imports, enforced mappings and name overlaps for every entry point. See [review decisions](audit.md) for compatibility limits.
 
-[Review candidates](review.tsv) share names with Effect exports. Name matches alone do not establish equivalent behavior.
+[Review candidates](data/review.tsv) share names with Effect exports. Name matches alone do not establish equivalent behavior.
 
 Node modules without a whole-module restriction include assert, assert/strict, async_hooks, buffer, child_process, cluster, console, constants, crypto, dgram, diagnostics_channel, dns, dns/promises, domain, fs, fs/promises, http, http2, https, inspector, inspector/promises, module, net, node:ffi, node:sea, node:sqlite, os, path, path/posix, path/win32, perf_hooks, process, punycode, repl, stream, stream/promises, stream/web, sys, timers, timers/promises, tls, trace_events, util, util/types, v8, vm, wasi, zlib. Some have individual member restrictions.
 

@@ -118,7 +118,7 @@ const presets = createPresets({
 
 Package eligibility applies first. Then the stability threshold applies, and `include` can lift it for specific targets. `exclude` always wins. Unknown, internal and deprecated targets stay disabled. A package list such as `["@effect/vitest"]` always includes core `effect`. `"all"` also recommends packages you have not installed.
 
-For example, the Web `Request` constructor maps to `effect/http/HttpClientRequest`, which is unstable, so the presets enable it only with `stability: "unstable"` or an `include` entry. The [coverage report](coverage.md) lists every mapping and its rating, checked against Effect 4.2.1.
+For example, the Web `Request` constructor maps to `effect/http/HttpClientRequest`, which is unstable, so the presets enable it only with `stability: "unstable"` or an `include` entry. The [coverage report](docs/coverage.md) lists every mapping and its rating, checked against Effect 4.2.1.
 
 ## Using Effect TSGo
 
@@ -148,7 +148,7 @@ pnpm check:packages   # compare packages with the Effect v4 API reference (netwo
 
 Tests use `node --test` and run real Oxlint against generated configs. CI runs on Node 24 and 26.13.1.
 
-Before adding a mapping, check the Effect TSGo diagnostics and exercise the call with its native preset. Leave matching operations to TSGo. Then confirm the behavior in the installed Effect source, add it to `catalog.js`, and test a violation and a legitimate use in Oxlint. `pnpm inventory` regenerates `targets.js`, `coverage.md` and the inventory files from the installed Effect declarations. Commit the results.
+Before adding a mapping, check the Effect TSGo diagnostics and exercise the call with its native preset. Leave matching operations to TSGo. Then confirm the behavior in the installed Effect source, add it to `src/catalog.js`, and test a violation and a legitimate use in Oxlint. `pnpm inventory` regenerates `src/targets.js`, `docs/coverage.md` and the inventory files from the installed Effect declarations. Commit the results.
 
 See the [changelog](CHANGELOG.md) for migration notes.
 
