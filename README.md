@@ -1,159 +1,92 @@
 # oxlint-plugin-prefer-effect
 
-Oxlint rules that flag native Node, Web and library APIs in code that uses [Effect](https://effect.website), and name the Effect module to use instead.
+**Use this plugin alongside [Effect TSGo](https://github.com/Effect-TS/tsgo).** TSGo checks how you use Effect and catches common native APIs. This plugin suggests Effect alternatives for additional Node.js, Web and third-party APIs. Both run in one Oxlint pass.
 
-> **Status:** `0.7.0-rc.2` is not on npm yet. The install commands below target the `next` dist-tag the prerelease will be published under.
+## Which tool catches what?
 
-```ts
-import { z } from "zod";
+| In your code | Effect TSGo (`effecttsgo/`) | This plugin (`effect/`)                                              |
+| ------------ | --------------------------- | -------------------------------------------------------------------- |
+| Promises     | `new Promise(...)`          | `Promise.withResolvers()` → `Deferred.make`                          |
+| Time         | `Date.now()`                | `performance.now()` → `Clock.monotonicTimeNanos`                     |
+| HTTP         | `fetch(url)`                | `new Request(url)` → `HttpClientRequest`                             |
+| Parsing      | `JSON.parse(text)`          | `z.string().safeParse(input).success` → `Schema.decodeUnknownResult` |
+| Node.js      | `import "node:fs"`          | `isIP` from `node:net` → `NetAddress.ipFromString`                   |
 
-export const readId = (input: unknown) => z.string().parse(input);
-```
+These are migration suggestions. For example, the clock returns nanoseconds where `performance.now()` returns milliseconds.
 
-```text
-effect(prefer-effect-schema): zod#parse is restricted. Use effect/Schema.decodeUnknownSync. import * as Schema from "effect/Schema". Use Schema.decodeUnknownSync(Schema.String)(input). Handle SchemaError instead of ZodError.
-```
+TSGo uses TypeScript types. This plugin follows imports, local bindings and syntax. Installing this plugin alone won’t enable TSGo’s checks.
 
-Each diagnostic names the replacement, its import and a migration hint. There are no automatic fixes.
+## Run both
 
-## Install
+Requires Node.js 24+ and an Effect project. Follow the [Effect TSGo Oxlint setup](https://github.com/Effect-TS/tsgo/blob/main/docs/README.md) first.
 
-Requires Node.js 24 or newer, Oxlint with JS plugin support (tested with 1.94.0) and `effect` installed in the project.
+The prerelease is unpublished. Once available, install it with `pnpm add -D oxlint-plugin-prefer-effect@next` or `npm i -D oxlint-plugin-prefer-effect@next`.
 
-```sh
-npm install --save-dev oxlint oxlint-plugin-prefer-effect@next
-```
-
-```sh
-pnpm add -D oxlint oxlint-plugin-prefer-effect@next
-```
-
-## Quickstart
-
-Create `oxlint.config.ts`:
+In `oxlint.config.ts`, keep both TSGo presets. **`strict` alone omits `effectNative`.**
 
 ```ts
+import { effectNative, strict } from "@effect/tsgo/oxlint-presets";
 import { defineConfig } from "oxlint";
 import { presets } from "oxlint-plugin-prefer-effect/presets";
 
 export default defineConfig({
+  extends: [strict, effectNative],
   jsPlugins: [{ name: "effect", specifier: "oxlint-plugin-prefer-effect" }],
   rules: presets.core,
-});
-```
-
-Then run `npx oxlint` or `pnpm exec oxlint`.
-
-## Presets
-
-Each preset is an independent rule map. Spread the ones each part of your codebase runs on.
-
-| Preset       | Covers                                                                               |
-| ------------ | ------------------------------------------------------------------------------------ |
-| `core`       | Date parsing, Promise helpers, collections, schema, errors and dependency boundaries |
-| `web`        | Requests, responses, streams, URL and Web Crypto                                     |
-| `browser`    | DOM, storage, browser workers, clipboard, geolocation and permissions                |
-| `node`       | Built-in modules, networking, process and Node utilities                             |
-| `cloudflare` | Direct Worker binding and socket access                                              |
-| `testing`    | Named Vitest `it` imports in Effect test suites                                      |
-| `strict`     | All of the above                                                                     |
-
-```ts
-import { defineConfig } from "oxlint";
-import { presets } from "oxlint-plugin-prefer-effect/presets";
-
-export default defineConfig({
-  jsPlugins: [{ name: "effect", specifier: "oxlint-plugin-prefer-effect" }],
   overrides: [
-    { files: ["src/**/*.ts"], rules: presets.core },
-    { files: ["src/frontend/**/*.ts"], rules: { ...presets.web, ...presets.browser } },
-    { files: ["scripts/**/*.ts"], rules: { ...presets.core, ...presets.node } },
-    {
-      files: ["src/worker/**/*.ts"],
-      rules: {
-        ...presets.web,
-        ...presets.cloudflare,
-        "effect/restrict-promise-boundaries": ["error", { allow: ["Effect.runPromise"] }],
-        "effect/restrict-worker-bindings": ["error", { allow: ["cloudflare:workers#env"] }],
-      },
-    },
+    { files: ["server/**/*.ts"], rules: presets.node },
+    { files: ["client/**/*.ts"], rules: { ...presets.web, ...presets.browser } },
   ],
 });
 ```
 
-Every rule also works alone, for example `"effect/prefer-clock": "error"`, or `"off"` after spreading a preset. An explicit entry replaces the preset's options for that rule, including the `allow` list the preset generates for disabled targets. A bare `"error"` therefore enables every mapping of that rule regardless of stability or installed packages. The legacy aggregate rule `effect/effect-native` enables every check at once.
+Run `pnpm exec oxlint --type-aware` with the patched linter. Use `presets.cloudflare` for Workers and `presets.testing` for Effect tests. This plugin’s `presets.strict` combines all six presets.
 
-### Allow lists
+## What a suggestion looks like
 
-`allow` entries are exact catalog keys:
+For this Zod 4 check, `effect/prefer-effect-schema` suggests the Effect import and decoder.
 
-- a whole module by its bare name: `events`
-- a named import: `util#promisify`, `net#isIP`
-- a global or member: `Effect.runPromise`
+```ts
+import { z } from "zod";
 
-`restrict-promise-boundaries` flags `Effect.promise`, `Effect.tryPromise` and `Effect.runPromise` unless allowed, so allow them only at the runtime edge.
+export const isId = (input: unknown) => z.string().safeParse(input).success;
+```
 
-## Stability and packages
+```ts
+import * as Result from "effect/Result";
+import * as Schema from "effect/Schema";
 
-The default `presets` export recommends only **stable** Effect APIs from packages **installed** in the current project. Without `effect` installed, almost nothing is reported. Mappings to packages you have not installed, such as `@effect/platform-node`, are disabled. Use `createPresets` to change this:
+const decodeId = Schema.decodeUnknownResult(Schema.String);
+export const isId = (input: unknown) => Result.isSuccess(decodeId(input));
+```
+
+Both functions return a boolean. Keep Zod where callers depend on `ZodError`. The plugin skips shared SDK schemas and custom refinements. It never autofixes a migration.
+
+## Choose which suggestions to see
+
+By default, presets suggest **stable APIs in installed packages**. The HTTP and IP examples above require unstable APIs. Replace the `presets` import in the config with this to enable them.
 
 ```ts
 import { createPresets } from "oxlint-plugin-prefer-effect/presets";
 
-const presets = createPresets({
-  stability: "unstable",
-  packages: "installed",
-  include: ["@effect/platform-cloudflare/CloudflareTracer"],
-  exclude: ["effect/http/HttpClient"],
-});
+const presets = createPresets({ stability: "unstable" });
 ```
 
-| Option      | Values                                                         | Default         |
-| ----------- | -------------------------------------------------------------- | --------------- |
-| `stability` | `"stable"`, `"unstable"` or `"experimental"`                   | `"stable"`      |
-| `packages`  | `"installed"`, `"all"` or a list of package names              | `"installed"`   |
-| `include`   | Modules, their descendants or `module#export` to enable anyway | `[]`            |
-| `exclude`   | Targets to always disable                                      | `[]`            |
-| `cwd`       | Directory whose `package.json` resolves installed packages     | `process.cwd()` |
+Use `stability: "experimental"` for all three stability levels. Set `packages: "all"` to suggest packages you haven’t installed. Use `include` or `exclude` for individual modules or exports. See the [full mapping table](docs/coverage.md) for exact names and stability.
 
-Package eligibility applies first. Then the stability threshold applies, and `include` can lift it for specific targets. `exclude` always wins. Unknown, internal and deprecated targets stay disabled. A package list such as `["@effect/vitest"]` always includes core `effect`. `"all"` also recommends packages you have not installed.
+To allow `Effect.runPromise` only in your entry point, append this object to the end of `overrides`. Explicit rule settings replace the preset’s options.
 
-For example, the Web `Request` constructor maps to `effect/http/HttpClientRequest`, which is unstable, so the presets enable it only with `stability: "unstable"` or an `include` entry. The [coverage report](docs/coverage.md) lists every mapping and its rating, checked against Effect 4.2.1.
-
-## Using Effect TSGo
-
-[Effect TSGo](https://github.com/Effect-TS/tsgo/blob/main/docs/README.md) provides type-aware rules for native APIs. After setting up the patched linter, import `{ strict, effectNative }` from `@effect/tsgo/oxlint-presets` and add `extends: [strict, effectNative]` to the quickstart config. Both run in the same Oxlint pass.
-
-We leave global fetch, logging, JSON, timers, Promise construction and selected Node imports to Effect TSGo. Its Promise combinator checks apply in specific Effect contexts. This plugin covers additional operations such as `Promise.withResolvers`, Node socket members and Zod validation. Without Effect TSGo, its checks stay absent. The ownership split was tested with `@effect/tsgo@0.76.2`.
-
-## Boundaries and false positives
-
-The plugin prefers missing a migration to recommending a wrong one.
-
-- **Resolution is lexical.** It follows imports, re-exports, literal dynamic imports, direct `require` calls, const aliases, one-level destructuring, static member access, array and string literals and direct parameter annotations. It does not follow dynamic keys, longer alias chains or inferred types. Type-only imports are allowed.
-- **Ambiguous calls are skipped.** `atob` and `btoa` are not flagged. Byte decoders need a canonical Base64 or hex literal. Number parsing needs a complete decimal literal. JSON5 calls with revivers are skipped. The performance rule covers `performance.now` only.
-- **Zod.** `prefer-effect-schema` flags simple Zod 4 validation of strings, booleans, finite numbers, and arrays and objects of them, imported from `zod`, `zod/v4` or `zod/v4/classic`. It skips shared SDK schemas, refinements and `safeParse` results whose errors escape. It assumes the root `zod` import is v4. Turn it off for Zod 3 projects and for adapters that must preserve Zod errors.
-- **Module rules are coarse.** Restricting `events` covers the whole module even if one operation still needs a native adapter. Keep such code in a narrow override with an `allow` list.
-- **A mapping is a migration target, not a drop-in.** Check lifetime, errors, result types, encoding, mutation and cancellation before changing a call.
+```ts
+{
+  files: ["server/main.ts"],
+  rules: {
+    "effect/restrict-promise-boundaries": ["error", { allow: ["Effect.runPromise"] }],
+  },
+}
+```
 
 ## Contributing
 
-```sh
-pnpm install --frozen-lockfile
-pnpm check            # refresh inventory, typecheck, run tests and lint
-pnpm test             # run the TypeScript tests directly with Node
-pnpm build            # emit ESM and declarations into dist/
-pnpm check:corpus     # run selected rules over installed Effect sources
-pnpm check:pack       # verify the published file list
-pnpm check:packages   # compare packages with the Effect v4 API reference (network)
-```
+Run `pnpm install --frozen-lockfile` and `pnpm check`. Before adding a mapping to [the catalog](src/catalog.ts), verify that Effect TSGo leaves the example alone. Test both a violation and a legitimate use. Run `pnpm check:corpus` and `pnpm check:pack` before submitting.
 
-Node strips types from source, scripts and tests during development. Use erasable TypeScript syntax and explicit `.ts` imports. TSRS checks the project. Tests use `node --test` and run real Oxlint against generated configs. The prepack hook runs `tsc` so consumers load JavaScript and declarations from `dist/`. CI runs on Node 24 and 26.13.1.
-
-Before adding a mapping, check the Effect TSGo diagnostics and exercise the call with its native preset. Leave matching operations to TSGo. Then confirm the behavior in the installed Effect source, add it to `src/catalog.ts`, and test a violation and a legitimate use in Oxlint. `pnpm inventory` regenerates `src/targets.ts`, `docs/coverage.md` and the inventory files from the installed Effect declarations. Commit the results.
-
-See the [changelog](CHANGELOG.md) for migration notes.
-
-## License
-
-[MIT](LICENSE)
+[Changelog](CHANGELOG.md) · [MIT license](LICENSE)
